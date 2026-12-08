@@ -1,4 +1,4 @@
-# Copy of fs-release configs/deny.toml (default policy); no git dependencies here, so the allow-org line is dropped.
+# Copy of fs-release configs/deny.toml (default policy); the one git dependency is listed under [sources].
 # Default cargo-deny policy for FreeSynergy repos (ADR 0015/0016).
 # A repo may ship its own deny.toml in its working directory; that one wins.
 # Licences are allow-listed: everything not listed (GPL, AGPL, LGPL, SSPL, BUSL,
@@ -36,4 +36,5 @@ allow-wildcard-paths = true
 [sources]
 unknown-registry = "deny"
 unknown-git = "deny"
+allow-git = ["https://github.com/FreeSynergy-Net/fs-kernel-types"]
 allow-registry = ["https://github.com/rust-lang/crates.io-index"]

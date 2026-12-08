@@ -21,6 +21,7 @@ pub mod external;
 pub mod format;
 pub mod history;
 pub mod id;
+pub mod inline;
 pub mod links;
 pub mod mark;
 pub mod markdown;
@@ -36,6 +37,9 @@ pub use external::{
 };
 pub use format::{Exporter, Importer};
 pub use history::{History, Retention, Step};
+pub use inline::{
+    Inline, InlineText, MentionNames, MentionRow, MentionValue, NotOneParagraph, Rank,
+};
 pub use links::{
     backlinks, extract_links, moved_path, rewrite_links, rewrite_links_with, DocOps, LinkRewriter,
     LinkRow, MovePrefix,

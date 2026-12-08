@@ -11,6 +11,8 @@ homepage.workspace = true
 
 
 [dependencies]
+# Record address and value kind names of a mention. Pin on an unreviewed head: move to the tag before landing.
+fs-types = { git = "https://github.com/FreeSynergy-Net/fs-kernel-types", rev = "f537ecd99a8491f2d674cc04e96f8c271c67ac87" }
 ropey = "1.6"
 uuid = { version = "1", features = ["v7", "serde"] }
 serde = { version = "1", features = ["derive"] }
