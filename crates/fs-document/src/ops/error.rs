@@ -13,6 +13,9 @@ pub enum ApplyError {
     /// No such mark.
     #[error("unknown mark {0}")]
     UnknownMark(Uuid),
+    /// The mark's kind and value do not fit, or it is a mention over another mention.
+    #[error("mark {0} cannot be added")]
+    MarkRefused(Uuid),
     /// Range outside the block text.
     #[error("range {0}..{1} outside block of length {2}")]
     OutOfRange(usize, usize, usize),

@@ -20,6 +20,8 @@ pub enum MdSyntax {
     FootnoteRef,
     /// Only with `layers` export: attribute syntax (`{{name}}`, `[text]{#name}`).
     Layer,
+    /// Written as the text a reader reads (a mention), never as a mark: the exporter draws it before it writes.
+    Drawn,
 }
 
 /// The Markdown syntax of `kind`.
@@ -35,6 +37,7 @@ pub fn md_syntax(kind: MarkKind) -> MdSyntax {
         MarkKind::Html => MdSyntax::Raw,
         MarkKind::Passage | MarkKind::Variable | MarkKind::Explanation => MdSyntax::Layer,
         MarkKind::FootnoteRef => MdSyntax::FootnoteRef,
+        MarkKind::Mention => MdSyntax::Drawn,
     }
 }
 

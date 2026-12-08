@@ -10,12 +10,44 @@ use super::layout::{render_in_containers, Place};
 use super::options::ExportOptions;
 use super::report::{analyse, full_report, ExportReport};
 use crate::doc::{usable_source, Block, BlockKind, Container, Document};
+use crate::inline::{draw, MentionNames, NobodySees};
 use crate::markdown::import_plain;
 
 /// Export a document. A one-block [`BlockKind::Raw`] document exports its text verbatim.
 #[must_use]
 pub fn export_markdown(doc: &Document, opts: ExportOptions) -> String {
     export_blocks(&doc.blocks, opts)
+}
+
+/// Export a document for a reader: each mention is written as what this reader is told (name, alternative text or
+/// shared word), never as an address. The other export functions write for [`NobodySees`].
+#[must_use]
+pub fn export_with(doc: &Document, names: &dyn MentionNames) -> String {
+    export_drawn(&for_export(&doc.blocks, names), ExportOptions::default()).0
+}
+
+/// The blocks as they leave the model: mentions drawn, links to a record address taken off their text.
+fn for_export(blocks: &[Block], names: &dyn MentionNames) -> Vec<Block> {
+    let mut out = blocks.to_vec();
+    for b in &mut out {
+        draw(&mut b.text, &mut b.marks, names);
+        let internal: Vec<_> = b
+            .marks
+            .iter()
+            .filter(|m| m.link().is_some_and(|l| is_record_address(&l.path)))
+            .map(|m| m.id)
+            .collect();
+        for id in internal {
+            b.marks.remove(id);
+        }
+    }
+    out
+}
+
+fn is_record_address(path: &str) -> bool {
+    path.trim_start()
+        .split_once(':')
+        .is_some_and(|(scheme, _)| scheme.eq_ignore_ascii_case(fs_types::RECORD_SCHEME))
 }
 
 /// What one pass of writing did.
@@ -49,6 +81,11 @@ pub fn export_markdown_report(doc: &Document, opts: ExportOptions) -> (String, E
 /// surroundings written anew, ever wider, and the whole document last.
 #[must_use]
 pub fn export_blocks_report(blocks: &[Block], opts: ExportOptions) -> (String, ExportReport) {
+    export_drawn(&for_export(blocks, &NobodySees), opts)
+}
+
+/// Write blocks that hold no mention any more.
+fn export_drawn(blocks: &[Block], opts: ExportOptions) -> (String, ExportReport) {
     if blocks.is_empty() {
         return (String::new(), ExportReport::default());
     }

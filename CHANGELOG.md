@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- INTERFACES ONLY (cut mentions in text, MT-1b; bodies are `todo!()`): module `inline` with the trait `Inline` (one paragraph: text and marks; `Block` is one), `InlineText`, `MentionValue`, `Rank`, `MentionRow`, `MentionNames`. The mention is NOT yet a mark: `MarkKind` and `MarkValue` are exhaustive public enums, a new variant breaks (open for the trait review). New dependency `fs-types`. Written with AI help (Claude Sonnet 5.5, worker).
+- Cut mentions in text, MT-1b (trait review MT-0 applied): the mark kind `Mention` with `MentionValue` (the marked range is the author's alternative text; no name stored), `Inline` (sealed; `Block` and `InlineText` are one) with `replace`, `set_alt`, `remove_mention`, `make_main`, `mention_rows`, `drawn`; a mention is one unit (never typed into, split or shrunk). `InlineText::to_whole`/`from_whole`; `MentionNames`/`NobodySees`; `export_with`; `extract_mentions` (never `LinkRow`s). Every Markdown and HTML export writes mentions as drawn text and drops links to a `freesynergy:` address. BREAKING before the first tag: `MarkKind` and `MarkValue` are `non_exhaustive`, `MdSyntax::Drawn`, `ApplyError::MarkRefused`. New dependency `fs-types` (pinned to an unreviewed revision: move to the tag before landing). Written with AI help (Claude Sonnet 5.5, worker).
 
 ## 0.0.1 (not tagged)
 

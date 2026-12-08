@@ -5,6 +5,7 @@
 
 use super::item::Mark;
 use crate::id::Uuid;
+use crate::inline::Rank;
 use serde::{Deserialize, Serialize};
 use std::cmp::Reverse;
 
@@ -20,11 +21,86 @@ impl MarkSet {
     pub fn new() -> Self {
         Self::default()
     }
-    /// Set from marks in any order.
+    /// Set from marks in any order. A mark whose kind and value do not fit and a mention over another mention are left
+    /// out; of several main mentions the first stays main.
     #[must_use]
     pub fn from_vec(mut marks: Vec<Mark>) -> Self {
         marks.sort_by_key(|m| (m.start, Reverse(m.end)));
+        let mut units: Vec<Mark> = Vec::new();
+        let mut main = false;
+        marks.retain_mut(|m| {
+            if !m.fits() || units.iter().any(|u| u.collides(m)) {
+                return false;
+            }
+            if m.kind.is_unit() {
+                if m.is_main() && main {
+                    m.set_rank(Rank::Plain);
+                }
+                main |= m.is_main();
+                units.push(m.clone());
+            }
+            true
+        });
         Self { marks }
+    }
+    /// Would [`MarkSet::add`] take this mark?
+    pub(crate) fn takes(&self, mark: &Mark) -> bool {
+        mark.fits() && !self.marks.iter().any(|m| m.collides(mark))
+    }
+    /// All mentions to [`Rank::Plain`] but `main`.
+    pub(crate) fn set_main(&mut self, main: Uuid) {
+        for m in &mut self.marks {
+            let rank = if m.id == main {
+                Rank::Main
+            } else {
+                Rank::Plain
+            };
+            m.set_rank(rank);
+        }
+    }
+
+    /// Move all marks through a replacement of `start..end` by `len` chars that keeps the marks covering it: they are
+    /// stretched or shrunk, nested ones collapse onto the new text, points inside move to the start. A unit that the
+    /// range touches inside is never stretched or shrunk: it dies, and is returned.
+    pub(crate) fn on_splice(&mut self, start: usize, end: usize, len: usize) -> Vec<Mark> {
+        let after = |o: usize| o - (end - start) + len;
+        let map_start = |o: usize| match o {
+            o if o <= start => o,
+            o if o >= end => after(o),
+            _ => start,
+        };
+        let map_end = |o: usize| match o {
+            o if o <= start => o,
+            o if o >= end => after(o),
+            _ => start + len,
+        };
+        let mut dead = Vec::new();
+        let mut keep = Vec::with_capacity(self.marks.len());
+        for mut m in self.marks.drain(..) {
+            if m.kind.is_unit() {
+                if m.end <= start {
+                } else if m.start >= end {
+                    (m.start, m.end) = (after(m.start), after(m.end));
+                } else {
+                    dead.push(m);
+                    continue;
+                }
+            } else if m.is_point() {
+                let p = if m.start > start && m.start < end {
+                    start
+                } else {
+                    map_start(m.start)
+                };
+                (m.start, m.end) = (p, p);
+            } else {
+                let s = map_start(m.start);
+                (m.start, m.end) = (s, map_end(m.end).max(s));
+            }
+            keep.push(m);
+        }
+        self.marks = keep;
+        self.resort();
+        dead
     }
     /// Iterate in order.
     pub fn iter(&self) -> std::slice::Iter<'_, Mark> {

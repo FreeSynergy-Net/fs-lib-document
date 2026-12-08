@@ -13,7 +13,17 @@ use std::cmp::Reverse;
 impl MarkSet {
     /// Add a mark. Kinds with [`Overlap::Merge`] are merged with overlapping or touching
     /// marks of the same kind and value (the earliest id survives).
+    ///
+    /// A mark whose kind and value do not fit, or a mention over another mention, is not taken. A new main mention
+    /// makes the former one plain.
     pub fn add(&mut self, mut mark: Mark) -> Uuid {
+        if !self.takes(&mark) {
+            return mark.id;
+        }
+        if mark.kind.is_unit() {
+            mark.expand = mark.kind.behavior().expand();
+        }
+        let main = mark.is_main();
         if mark.kind.behavior().overlap() == Overlap::Merge && !mark.is_point() {
             let mut i = 0;
             while i < self.marks.len() {
@@ -38,15 +48,21 @@ impl MarkSet {
             .marks
             .partition_point(|m| (m.start, Reverse(m.end)) <= (mark.start, Reverse(mark.end)));
         self.marks.insert(pos, mark);
+        if main {
+            self.set_main(id);
+        }
         id
     }
 
-    /// Remove `kind` from `start..end`: marks are cut or split around the range.
+    /// Remove `kind` from `start..end`: marks are cut or split around the range; a mention goes as a whole.
     pub fn unmark(&mut self, kind: MarkKind, start: usize, end: usize) {
         let mut out = Vec::new();
         for m in self.marks.drain(..) {
             if m.kind != kind || m.is_point() || m.end <= start || m.start >= end {
                 out.push(m);
+                continue;
+            }
+            if m.kind.is_unit() {
                 continue;
             }
             if m.start < start {

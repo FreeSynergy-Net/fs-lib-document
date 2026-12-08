@@ -151,6 +151,14 @@ pub const REGISTRY: &[KindSpec] = &[
         true,
         false,
     ),
+    spec(
+        MarkKind::Mention,
+        "mention",
+        Expand::None,
+        Overlap::Multiple,
+        true,
+        true,
+    ),
 ];
 
 /// Lookup facade over [`REGISTRY`].

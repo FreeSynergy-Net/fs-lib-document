@@ -7,6 +7,7 @@ use super::error::ApplyError;
 use super::op::Op;
 use crate::doc::Document;
 use crate::id::Uuid;
+use crate::inline::{edit as inline_edit, whole_units};
 use crate::mark::{Mark, MarkSet};
 
 pub(super) fn apply(
@@ -25,11 +26,18 @@ pub(super) fn apply(
         return Err(ApplyError::OutOfRange(start, end, len));
     }
     let before: Vec<Mark> = b.marks.as_slice().to_vec();
+    // a new edit takes mentions as wholes; a snapshot (undo, redo) is replayed to the char
+    let (start, end) = match restore {
+        None => whole_units(&b.marks, start, end),
+        Some(_) => (start, end),
+    };
     let old = b.text.slice(start..end);
-    b.delete(start, end);
-    b.insert(start, insert);
     if let Some(snapshot) = restore {
+        b.text.delete(start..end);
+        b.text.insert(start, insert);
         b.marks = MarkSet::from_vec(snapshot.to_vec());
+    } else {
+        inline_edit(&mut b.text, &mut b.marks, start, end, insert);
     }
     Ok(Op::Edit {
         block,

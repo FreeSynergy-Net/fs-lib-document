@@ -26,7 +26,9 @@ pub(crate) struct Renderer<'e, 'n> {
 
 /// Render `blocks` into a page.
 pub(crate) fn render_blocks(env: &Env, blocks: &[Block]) -> HtmlPage {
-    let tree = build(blocks);
+    // a page is read by anybody: every mention is written as for a reader who is shown no target
+    let blocks: Vec<Block> = blocks.iter().map(Block::for_nobody).collect();
+    let tree = build(&blocks);
     let mut r = Renderer {
         env,
         st: PageState::default(),

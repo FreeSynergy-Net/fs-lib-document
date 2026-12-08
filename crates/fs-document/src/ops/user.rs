@@ -39,6 +39,27 @@ impl Document {
         })
     }
 
+    /// The one op that removes a mention with its alternative text (the chip's Backspace: one undo step).
+    ///
+    /// # Errors
+    /// [`ApplyError`] for an unknown block or when no mention has this id.
+    pub fn remove_mention_op(&self, block: Uuid, mention: Uuid) -> Result<Op, ApplyError> {
+        let b = self.block(block).ok_or(ApplyError::UnknownBlock(block))?;
+        let m = b
+            .marks
+            .get(mention)
+            .filter(|m| m.mention_value().is_some())
+            .ok_or(ApplyError::UnknownMark(mention))?;
+        Ok(if m.is_point() {
+            Op::RemoveMark {
+                block,
+                mark: mention,
+            }
+        } else {
+            Op::delete_text(block, m.start, m.end)
+        })
+    }
+
     /// Grapheme-safe insertion of `s` at `at`.
     ///
     /// # Errors

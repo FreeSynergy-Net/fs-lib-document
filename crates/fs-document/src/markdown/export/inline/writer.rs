@@ -18,7 +18,7 @@ impl MarkWriter for MdSyntax {
             }
             MdSyntax::Link | MdSyntax::Layer => "[".into(),
             MdSyntax::Image => "![".into(),
-            MdSyntax::Raw | MdSyntax::FootnoteRef => String::new(),
+            MdSyntax::Raw | MdSyntax::FootnoteRef | MdSyntax::Drawn => String::new(),
         }
     }
 
@@ -43,7 +43,7 @@ impl MarkWriter for MdSyntax {
                 MarkValue::Name(n) => format!("]{{#{n}}}"),
                 _ => "]".into(),
             },
-            MdSyntax::Raw | MdSyntax::FootnoteRef => String::new(),
+            MdSyntax::Raw | MdSyntax::FootnoteRef | MdSyntax::Drawn => String::new(),
         }
     }
 }

@@ -10,8 +10,8 @@ mod syntax;
 
 pub use adapter::{MarkdownExporter, MarkdownImporter};
 pub use export::{
-    export_blocks, export_blocks_report, export_markdown, export_markdown_report, ExportOptions,
-    ExportReport, Inexact,
+    export_blocks, export_blocks_report, export_markdown, export_markdown_report, export_with,
+    ExportOptions, ExportReport, Inexact,
 };
 pub(crate) use import::import_plain;
 pub use import::{convert_admonitions, import_markdown, HARD_BREAK};

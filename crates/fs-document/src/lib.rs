@@ -38,19 +38,20 @@ pub use external::{
 pub use format::{Exporter, Importer};
 pub use history::{History, Retention, Step};
 pub use inline::{
-    Inline, InlineText, MentionNames, MentionRow, MentionValue, NotOneParagraph, Rank,
+    AltText, DrawnText, Inline, InlineProblem, InlineText, MarkId, MentionNames, MentionRow,
+    MentionValue, Named, NoSuchMention, NobodySees, Rank, Told, Word,
 };
 pub use links::{
-    backlinks, extract_links, moved_path, rewrite_links, rewrite_links_with, DocOps, LinkRewriter,
-    LinkRow, MovePrefix,
+    backlinks, extract_links, extract_mentions, moved_path, rewrite_links, rewrite_links_with,
+    DocOps, LinkRewriter, LinkRow, MovePrefix,
 };
 pub use mark::{
     Expand, KindSpec, LinkStyle, LinkValue, Mark, MarkBehavior, MarkKind, MarkSet, MarkValue,
     Overlap, Registry, REGISTRY,
 };
 pub use markdown::{
-    export_markdown, export_markdown_report, import_markdown, ExportOptions, ExportReport, Inexact,
-    MarkWriter, MarkdownExporter, MarkdownImporter, MdSyntax,
+    export_markdown, export_markdown_report, export_with, import_markdown, ExportOptions,
+    ExportReport, Inexact, MarkWriter, MarkdownExporter, MarkdownImporter, MdSyntax,
 };
 pub use ops::{ApplyError, Command, Op};
 pub use template::{instantiate, instantiate_str, DateTime, TemplateError, Values};

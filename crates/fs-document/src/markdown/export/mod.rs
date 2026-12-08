@@ -18,6 +18,8 @@ mod options;
 mod report;
 mod table;
 
-pub use document::{export_blocks, export_blocks_report, export_markdown, export_markdown_report};
+pub use document::{
+    export_blocks, export_blocks_report, export_markdown, export_markdown_report, export_with,
+};
 pub use options::ExportOptions;
 pub use report::{ExportReport, Inexact};

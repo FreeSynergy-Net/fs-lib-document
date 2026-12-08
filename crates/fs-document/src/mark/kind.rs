@@ -9,6 +9,7 @@ use serde::{Deserialize, Serialize};
 
 /// What a mark means.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Serialize, Deserialize)]
+#[non_exhaustive]
 pub enum MarkKind {
     /// Bold.
     Strong,
@@ -32,6 +33,8 @@ pub enum MarkKind {
     Explanation,
     /// Footnote reference (point, value = label).
     FootnoteRef,
+    /// A record mentioned in the text; value = [`crate::MentionValue`], the marked range is the alternative text.
+    Mention,
 }
 
 impl MarkKind {
@@ -44,6 +47,20 @@ impl MarkKind {
     #[must_use]
     pub fn spec(self) -> &'static KindSpec {
         Registry::spec(self)
+    }
+    /// The one word of this kind, as the data of a field lists it (from the registry).
+    ///
+    /// # Panics
+    /// Never: every registered name has the form of a mark name (tested).
+    #[must_use]
+    pub fn mark_name(self) -> fs_types::MarkName {
+        use fs_types::CheckedName;
+        fs_types::MarkName::parse(self.spec().name).expect("a registered mark name")
+    }
+    /// A unit (chip): it is edited and removed only as a whole, never split, shrunk or typed into.
+    #[must_use]
+    pub fn is_unit(self) -> bool {
+        self == MarkKind::Mention
     }
     /// Is this kind part of plain Markdown (so a file export contains it)?
     #[must_use]

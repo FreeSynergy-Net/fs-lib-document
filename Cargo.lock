@@ -320,7 +320,7 @@ dependencies = [
 [[package]]
 name = "fs-types"
 version = "0.1.7"
-source = "git+https://github.com/FreeSynergy-Net/fs-kernel-types?rev=f537ecd99a8491f2d674cc04e96f8c271c67ac87#f537ecd99a8491f2d674cc04e96f8c271c67ac87"
+source = "git+https://github.com/FreeSynergy-Net/fs-kernel-types?rev=9c71f4dd606214b553473bd6871e5a1092f5469c#9c71f4dd606214b553473bd6871e5a1092f5469c"
 dependencies = [
  "capnp",
  "chrono",
@@ -329,8 +329,10 @@ dependencies = [
  "iri-string",
  "jiff-tzdb",
  "oxilangtag",
+ "percent-encoding",
  "rust_decimal",
  "semver",
+ "serde",
  "strsim",
  "strum",
  "unicode-normalization",
@@ -666,6 +668,12 @@ checksum = "5d3b4eb570abd4a1dcb062c31fd37b832264d9dc7292c3e69acfe926c87b063f"
 dependencies = [
  "serde",
 ]
+
+[[package]]
+name = "percent-encoding"
+version = "2.3.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "9b4f627cb1b25917193a259e49bdad08f671f8d9708acfd5fe0a8c1455d87220"
 
 [[package]]
 name = "pin-project-lite"

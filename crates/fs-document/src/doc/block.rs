@@ -1,11 +1,12 @@
 //! A block: text + marks + attributes, and the edits that keep them consistent.
 //!
 //! Pattern: Facade — `insert` / `splice` / `delete` move text and marks together so callers
-//! cannot desynchronise them.
+//! cannot desynchronise them; the rules are those of the inline text (`crate::inline`).
 
 use super::attrs::BlockAttrs;
 use super::block_kind::BlockKind;
 use crate::id::{new_id, Uuid};
+use crate::inline::{draw, edit, snapped, whole_units, NobodySees};
 use crate::mark::{Mark, MarkSet};
 use crate::text::Text;
 use serde::{Deserialize, Serialize};
@@ -40,76 +41,43 @@ impl Block {
         Self::new(BlockKind::Paragraph, text)
     }
 
-    /// Add a mark, clamped to the text and snapped to grapheme-cluster boundaries (a range
-    /// grows to whole clusters, a point moves to the nearest boundary), so nobody can mark
-    /// half an emoji or a combined letter. Merge kinds merge as in [`MarkSet::add`].
-    pub fn add_mark(&mut self, mut mark: Mark) -> Uuid {
-        let end = mark.end.min(self.text.len());
-        let start = mark.start.min(end);
-        (mark.start, mark.end) = self.text.snap_range(start, end);
-        self.marks.add(mark)
+    /// The block as somebody reads it who is shown no mention target: alternative text or shared word in place, no
+    /// mention mark and so no record address. For writers that have no names.
+    #[must_use]
+    pub fn for_nobody(&self) -> Self {
+        let mut block = self.clone();
+        draw(&mut block.text, &mut block.marks, &NobodySees);
+        block
     }
 
-    /// Insert text; marks move per their expand rules.
+    /// Add a mark, clamped to the text and snapped to grapheme-cluster boundaries (a range
+    /// grows to whole clusters, a point moves to the nearest boundary), so nobody can mark
+    /// half an emoji or a combined letter. Merge kinds merge as in [`MarkSet::add`], which also
+    /// says what is not taken ([`crate::Inline::add_mark`] reports it).
+    pub fn add_mark(&mut self, mark: Mark) -> Uuid {
+        self.marks.add(snapped(&self.text, mark))
+    }
+
+    /// Insert text; marks move per their expand rules (the rules of [`crate::Inline::replace`]).
     pub fn insert(&mut self, at: usize, s: &str) {
-        let at = at.min(self.text.len());
-        let n = s.chars().count();
-        self.text.insert(at, s);
-        self.marks.on_insert(at, n);
+        edit(&mut self.text, &mut self.marks, at, at, s);
     }
 
     /// Replace `start..end` by `new` **keeping** marks that cover the replaced text: they
     /// are stretched or shrunk to the new text (unlike delete + insert, where a mark that
     /// covers exactly the old text would die). Marks nested inside the replaced text
-    /// collapse onto the new text; points inside move to the start.
+    /// collapse onto the new text; points inside move to the start. A mention touched inside
+    /// goes as a whole, with the rest of its alternative text.
     pub fn splice(&mut self, start: usize, end: usize, new: &str) {
         let end = end.min(self.text.len());
-        let start = start.min(end);
-        let n = new.chars().count();
+        let (start, end) = whole_units(&self.marks, start.min(end), end);
         self.text.delete(start..end);
         self.text.insert(start, new);
-        let map_start = |o: usize| {
-            if o <= start {
-                o
-            } else if o >= end {
-                o - (end - start) + n
-            } else {
-                start
-            }
-        };
-        let map_end = |o: usize| {
-            if o <= start {
-                o
-            } else if o >= end {
-                o - (end - start) + n
-            } else {
-                start + n
-            }
-        };
-        let mut v: Vec<Mark> = self.marks.as_slice().to_vec();
-        for m in &mut v {
-            if m.is_point() {
-                let p = if m.start > start && m.start < end {
-                    start
-                } else {
-                    map_start(m.start)
-                };
-                m.start = p;
-                m.end = p;
-            } else {
-                let (s, e) = (map_start(m.start), map_end(m.end));
-                m.start = s;
-                m.end = e.max(s);
-            }
-        }
-        self.marks = MarkSet::from_vec(v);
+        self.marks.on_splice(start, end, new.chars().count());
     }
 
     /// Delete a char range; marks whose whole text is gone are removed and returned.
     pub fn delete(&mut self, start: usize, end: usize) -> Vec<Mark> {
-        let end = end.min(self.text.len());
-        let start = start.min(end);
-        self.text.delete(start..end);
-        self.marks.on_delete(start, end)
+        edit(&mut self.text, &mut self.marks, start, end, "")
     }
 }

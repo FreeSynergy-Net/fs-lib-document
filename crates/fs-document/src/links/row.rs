@@ -5,6 +5,7 @@
 
 use crate::doc::Document;
 use crate::id::Uuid;
+use crate::inline::{rows, MentionRow};
 use crate::mark::MarkKind;
 use serde::{Deserialize, Serialize};
 
@@ -55,6 +56,13 @@ pub fn extract_links(doc: &Document) -> Vec<LinkRow> {
         }
     }
     rows
+}
+
+/// All mentions of `doc`, block by block, for the store's link table. Kept apart from [`extract_links`] on purpose: a
+/// record address never enters a [`LinkRow`], and so no backlink, rewrite or export.
+#[must_use]
+pub fn extract_mentions(doc: &Document) -> Vec<MentionRow> {
+    doc.blocks.iter().flat_map(|b| rows(&b.marks)).collect()
 }
 
 /// Rows pointing at `target` (back references come from the same table).

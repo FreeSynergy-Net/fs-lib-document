@@ -10,10 +10,12 @@ use super::behavior::Expand;
 use super::kind::MarkKind;
 use super::value::{LinkValue, MarkValue};
 use crate::id::{new_id, Uuid};
+use crate::inline::{MentionValue, Rank};
 use serde::{Deserialize, Serialize};
 
 /// A stand-off mark: lives next to the text, never inside it.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(try_from = "MarkRaw")]
 pub struct Mark {
     /// Identity.
     pub id: Uuid,
@@ -29,7 +31,71 @@ pub struct Mark {
     pub expand: Expand,
 }
 
+/// A mark as read, before the pair of kind and value is checked.
+#[derive(Deserialize)]
+struct MarkRaw {
+    id: Uuid,
+    kind: MarkKind,
+    value: MarkValue,
+    start: usize,
+    end: usize,
+    expand: Expand,
+}
+
+impl TryFrom<MarkRaw> for Mark {
+    type Error = &'static str;
+
+    fn try_from(raw: MarkRaw) -> Result<Self, Self::Error> {
+        let mark = Self {
+            id: raw.id,
+            kind: raw.kind,
+            value: raw.value,
+            start: raw.start,
+            end: raw.end,
+            expand: raw.expand,
+        };
+        mark.fits()
+            .then_some(mark)
+            .ok_or("mark kind and value do not belong together")
+    }
+}
+
 impl Mark {
+    /// A mention over its alternative text (`start == end`: none). The kind follows from the value.
+    #[must_use]
+    pub fn mention(start: usize, end: usize, value: MentionValue) -> Self {
+        Self::new(MarkKind::Mention, start, end, MarkValue::Mention(value))
+    }
+    /// Do kind and value belong together? A mark that does not fit enters no [`crate::MarkSet`] and is not read.
+    #[must_use]
+    pub fn fits(&self) -> bool {
+        (self.kind == MarkKind::Mention) == matches!(self.value, MarkValue::Mention(_))
+    }
+    /// What a mention mark points to.
+    #[must_use]
+    pub fn mention_value(&self) -> Option<&MentionValue> {
+        match &self.value {
+            MarkValue::Mention(v) => Some(v),
+            _ => None,
+        }
+    }
+    /// The main mention?
+    pub(crate) fn is_main(&self) -> bool {
+        self.mention_value().is_some_and(|v| v.rank() == Rank::Main)
+    }
+    pub(crate) fn set_rank(&mut self, rank: Rank) {
+        if let MarkValue::Mention(v) = &mut self.value {
+            *v = v.clone().with_rank(rank);
+        }
+    }
+    /// Do two units claim the same text? Two points never do, nor does a point on a boundary.
+    pub(crate) fn collides(&self, other: &Mark) -> bool {
+        self.kind.is_unit()
+            && other.kind.is_unit()
+            && self.start < other.end
+            && other.start < self.end
+    }
+
     /// New range mark with the kind's default expansion.
     #[must_use]
     pub fn new(kind: MarkKind, start: usize, end: usize, value: MarkValue) -> Self {
@@ -90,6 +156,9 @@ impl Mark {
                 return false;
             }
         } else if self.start >= a && self.end <= b {
+            return false;
+        } else if self.kind.is_unit() && self.start < b && a < self.end {
+            // a unit is never shrunk
             return false;
         }
         let m = |o: usize| {

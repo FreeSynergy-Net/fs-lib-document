@@ -26,6 +26,9 @@ pub(super) fn set(doc: &mut Document, id: Uuid, marks: &[Mark]) -> Result<Op, Ap
 pub(super) fn add(doc: &mut Document, id: Uuid, mark: &Mark) -> Result<Op, ApplyError> {
     let b = block(doc, id)?;
     let before = b.marks.as_slice().to_vec();
+    if !b.marks.takes(mark) {
+        return Err(ApplyError::MarkRefused(mark.id));
+    }
     b.add_mark(mark.clone());
     Ok(Op::SetMarks {
         block: id,

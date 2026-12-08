@@ -5,7 +5,8 @@
 //! ([`MentionNames`]). Deviation from AS2 `Mention`: no `name`.
 
 use crate::id::Uuid;
-use fs_types::{RecordAddress, RelativeTo, TypeProblem, ValueKindName};
+use fs_types::{CheckedName, RecordAddress, RelativeTo, TypeProblem, ValueKindName};
+use serde::{Deserialize, Serialize};
 
 /// Pattern: Value Object - whether the person marked this mention as the main one (an event's place). A closed set.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
@@ -18,12 +19,44 @@ pub enum Rank {
 }
 
 /// Pattern: Value Object - what a mention points to. It holds no name and no alternative text (that is the range).
-#[derive(Clone, Debug, PartialEq, Eq)]
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(try_from = "MentionRaw", into = "MentionRaw")]
 pub struct MentionValue {
     address: RecordAddress,
     kind: ValueKindName,
     relative_to: Option<RelativeTo>,
     rank: Rank,
+}
+
+/// The written form (in memory and clipboard only): every read runs the checks of the value.
+#[derive(Serialize, Deserialize)]
+struct MentionRaw {
+    address: RecordAddress,
+    kind: String,
+    relative_to: Option<String>,
+    main: bool,
+}
+
+impl TryFrom<MentionRaw> for MentionValue {
+    type Error = TypeProblem;
+
+    fn try_from(raw: MentionRaw) -> Result<Self, TypeProblem> {
+        let rank = if raw.main { Rank::Main } else { Rank::Plain };
+        Self::new(raw.address, ValueKindName::parse(&raw.kind)?)?
+            .with_relative_to(raw.relative_to.as_deref().map(RelativeTo::from_text))
+            .map(|v| v.with_rank(rank))
+    }
+}
+
+impl From<MentionValue> for MentionRaw {
+    fn from(value: MentionValue) -> Self {
+        Self {
+            address: value.address,
+            kind: value.kind.as_str().to_owned(),
+            relative_to: value.relative_to.map(|r| r.as_str().to_owned()),
+            main: value.rank == Rank::Main,
+        }
+    }
 }
 
 impl MentionValue {
@@ -47,8 +80,11 @@ impl MentionValue {
     ///
     /// # Errors
     /// `Empty`, `Character`, `TooLong` for the word of an `Other`.
-    pub fn with_relative_to(self, _relative_to: Option<RelativeTo>) -> Result<Self, TypeProblem> {
-        todo!("MT-1b: needs the word check of RelativeTo, which is private to fs-types today")
+    pub fn with_relative_to(self, relative_to: Option<RelativeTo>) -> Result<Self, TypeProblem> {
+        Ok(Self {
+            relative_to: relative_to.map(RelativeTo::checked).transpose()?,
+            ..self
+        })
     }
 
     /// With this rank.
@@ -82,21 +118,36 @@ impl MentionValue {
     }
 }
 
-/// Pattern: Value Object (row of the read model) - one mention of an inline text: the mark, what it points to and the
-/// char range of its alternative text.
+/// Pattern: Value Object (row of the read model) - one mention of a text: the mark, what it points to and the char
+/// range of its alternative text. For the store's link table only, never for an export.
 #[derive(Clone, Debug, PartialEq, Eq)]
+#[non_exhaustive]
 pub struct MentionRow {
-    /// The mention mark.
-    pub mark: Uuid,
-    /// What it points to.
-    pub value: MentionValue,
-    /// Char offsets of the alternative text in the inline text.
-    pub range: std::ops::Range<usize>,
+    mark: Uuid,
+    value: MentionValue,
+    range: std::ops::Range<usize>,
 }
 
-/// Pattern: Strategy - what THIS reader is shown for a mention; used by every output (drawing, copy, export).
-/// Hidden, unknown and no right are one answer (`None`), so they cannot be told apart.
-pub trait MentionNames {
-    /// The name of the target as this reader may see it; `None`: write the alternative text (or the shared word).
-    fn shown(&self, mention: &MentionValue) -> Option<fs_types::Text>;
+impl MentionRow {
+    pub(crate) fn new(mark: Uuid, value: MentionValue, range: std::ops::Range<usize>) -> Self {
+        Self { mark, value, range }
+    }
+
+    /// The mention mark.
+    #[must_use]
+    pub fn mark(&self) -> Uuid {
+        self.mark
+    }
+
+    /// What it points to.
+    #[must_use]
+    pub fn value(&self) -> &MentionValue {
+        &self.value
+    }
+
+    /// Char offsets of the alternative text in its text (a block of a document).
+    #[must_use]
+    pub fn range(&self) -> std::ops::Range<usize> {
+        self.range.clone()
+    }
 }

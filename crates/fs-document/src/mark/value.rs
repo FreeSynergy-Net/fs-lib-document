@@ -4,6 +4,7 @@
 //! (`LinkValue::split_fragment`, `is_internal`).
 
 use crate::id::Uuid;
+use crate::inline::MentionValue;
 use serde::{Deserialize, Serialize};
 
 /// How a link was written.
@@ -63,6 +64,7 @@ impl LinkValue {
 
 /// Payload of a mark.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[non_exhaustive]
 pub enum MarkValue {
     /// No payload.
     None,
@@ -82,4 +84,6 @@ pub enum MarkValue {
         /// Replacement text.
         replacement: String,
     },
+    /// What a mention points to.
+    Mention(MentionValue),
 }
