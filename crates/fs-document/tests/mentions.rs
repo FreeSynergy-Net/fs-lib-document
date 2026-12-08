@@ -6,7 +6,7 @@ use fs_document::{
     MarkKind, MarkSet, MarkValue, MentionNames, MentionValue, Named, NobodySees, Op, Rank, Text,
     Told, Word,
 };
-use fs_types::{BasicValue, CheckedName, Line, RecordAddress, ValueKindName};
+use fs_types::{BasicValue, CheckedName, Language, Line, RecordAddress, ValueKindName};
 
 fn value(id: &str) -> MentionValue {
     let address = RecordAddress::parse(&format!(
@@ -297,13 +297,35 @@ fn the_shared_words_are_data_and_say_where_the_alternative_text_goes() {
         t.drawn(&Gone("{{alt}} (weg)")).as_str(),
         "in HH (weg), next door"
     );
-    // without words nothing is invented
+}
+
+#[test]
+fn without_words_of_a_host_a_point_mention_shows_the_shipped_hidden_word() {
+    let (hidden, unknown) = (doc("hidden", ""), doc("unknown", ""));
+    let out = export_markdown(&hidden, ExportOptions::default());
+    assert_eq!(out, "in hidden today\n");
+    assert_eq!(out, export_markdown(&unknown, ExportOptions::default()));
+}
+
+#[test]
+fn replaced_words_are_never_empty() {
+    let line = |w: &str| Line::plain(fs_types::Text::parse(w).unwrap());
     let d = doc("hidden", "");
     assert_eq!(
-        d.blocks[0].drawn(&NobodySees::default()).as_str(),
-        "in  today"
+        export_with(&d, &NobodySees::with(line("secret"), line("gone"))),
+        "in secret today\n"
     );
-    assert_eq!(export_with(&d, &words()), "in hidden today\n");
+    for empty in [Line::default(), line("{{alt}}")] {
+        let nobody = NobodySees::with(empty.clone(), empty);
+        assert_eq!(export_with(&d, &nobody), "in hidden today\n");
+    }
+    let mut german = Line::default();
+    german.set(
+        Some(Language::parse("de").unwrap()),
+        fs_types::Text::parse("geheim").unwrap(),
+    );
+    let nobody = NobodySees::with(german, Line::default());
+    assert_eq!(export_with(&d, &nobody), "in geheim today\n");
 }
 
 #[test]

@@ -4,6 +4,7 @@
 //! for every exit (drawing, tooltip, accessible name, copy, export).
 
 use super::mention::MentionValue;
+use super::words;
 use crate::mark::MarkSet;
 use crate::template::find_placeholders;
 use crate::text::Text;
@@ -64,22 +65,33 @@ pub trait MentionNames {
 
 /// Pattern: Null Object - a reader who is shown no target: what every output uses that was given no names.
 ///
-/// The shared words are data handed in by the host (`mention.hidden` / `mention.gone` of the text module). The
-/// `Default` has none: no word is invented here, a mention without an alternative text is then written as nothing.
-#[derive(Clone, Debug, Default)]
+/// The shared words are data: the `Default` has the shipped ones (`words.rs`), a host that has the text module's
+/// `mention.hidden` / `mention.gone` hands them in with [`NobodySees::with`]. They are never empty.
+#[derive(Clone, Debug)]
 pub struct NobodySees {
     hidden: Line,
     gone: Line,
     languages: Option<LanguageChain>,
 }
 
+impl Default for NobodySees {
+    fn default() -> Self {
+        Self {
+            hidden: words::hidden(),
+            gone: words::gone(),
+            languages: None,
+        }
+    }
+}
+
 impl NobodySees {
-    /// With the shared words for a target that is not shown and for a deleted one.
+    /// With these words for a target that is not shown and for a deleted one. A word that is empty in any language
+    /// is not taken (the shipped one stays); one without an untagged value gets its first language as that.
     #[must_use]
     pub fn with(hidden: Line, gone: Line) -> Self {
         Self {
-            hidden,
-            gone,
+            hidden: replaced(hidden, words::hidden()),
+            gone: replaced(gone, words::gone()),
             languages: None,
         }
     }
@@ -107,6 +119,32 @@ impl MentionNames for NobodySees {
     fn languages(&self) -> Option<&LanguageChain> {
         self.languages.as_ref()
     }
+}
+
+fn replaced(mut given: Line, shipped: Line) -> Line {
+    let values: Vec<Option<fs_types::Text>> = given
+        .languages()
+        .map(|language| match language {
+            None => given.untagged().cloned(),
+            Some(l) => given
+                .show(&LanguageChain::new(vec![l.clone()]))
+                .into_value()
+                .cloned(),
+        })
+        .collect();
+    let says_something = |v: &Option<fs_types::Text>| {
+        v.as_ref()
+            .is_some_and(|v| !beside(&v.canonical(), "").trim().is_empty())
+    };
+    if values.is_empty() || !values.iter().all(says_something) {
+        return shipped;
+    }
+    if given.untagged().is_none() {
+        if let Some(Some(first)) = values.into_iter().next() {
+            given.set(None, first);
+        }
+    }
+    given
 }
 
 /// Pattern: Value Object - a text as one reader reads it: names or alternative texts in place, no address.

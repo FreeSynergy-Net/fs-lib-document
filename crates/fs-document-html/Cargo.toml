@@ -11,6 +11,7 @@ homepage.workspace = true
 
 
 [dependencies]
+fs-types = { workspace = true }
 fs-document = { path = "../fs-document", version = "0.0.1" }
 sha2 = "0.10"
 

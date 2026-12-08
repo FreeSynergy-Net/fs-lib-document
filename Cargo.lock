@@ -285,6 +285,7 @@ dependencies = [
  "cap-fs-ext",
  "cap-std",
  "fs-document",
+ "fs-types",
  "libc",
  "proptest",
  "pulldown-cmark",
@@ -309,6 +310,7 @@ version = "0.0.1"
 dependencies = [
  "fs-document",
  "fs-document-html",
+ "fs-types",
  "mime_guess",
  "serde",
  "serde_json",

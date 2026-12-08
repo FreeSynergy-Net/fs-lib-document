@@ -21,7 +21,7 @@ pub fn export_markdown(doc: &Document, opts: ExportOptions) -> String {
 
 /// Export a document for a reader: each mention is written as what this reader is told (name, alternative text or
 /// shared word), never as an address. The other export functions write for [`NobodySees`]
-/// without words; a host that has the shared words passes `NobodySees::with` here.
+/// with the shipped words; a host that has its own passes `NobodySees::with` here.
 #[must_use]
 pub fn export_with(doc: &Document, names: &dyn MentionNames) -> String {
     export_drawn(&for_export(&doc.blocks, names), ExportOptions::default()).0
