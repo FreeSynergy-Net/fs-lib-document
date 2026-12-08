@@ -11,20 +11,26 @@ fn external_edit_moves_marks() {
     // layer marks: passage over `name`, variable point after `=`
     let s = 20;
     assert_eq!(d.blocks[0].text.slice(s..s + 4), "name");
-    d.blocks[0].marks.add(Mark::new(
-        MarkKind::Passage,
-        s,
-        s + 4,
-        MarkValue::Name("n".into()),
-    ));
-    d.blocks[0].marks.add(Mark::point(
-        MarkKind::Variable,
-        s + 7,
-        MarkValue::Variable {
-            name: "v".into(),
-            ty: None,
-        },
-    ));
+    d.blocks[0]
+        .marks
+        .add(Mark::new(
+            MarkKind::Passage,
+            s,
+            s + 4,
+            MarkValue::Name("n".into()),
+        ))
+        .unwrap();
+    d.blocks[0]
+        .marks
+        .add(Mark::point(
+            MarkKind::Variable,
+            s + 7,
+            MarkValue::Variable {
+                name: "v".into(),
+                ty: None,
+            },
+        ))
+        .unwrap();
     let new = "// header\nfn main() {\n    let name = 1;\n    let other = 2;\n}\n";
     let (ops, inv) = import_external(&mut d, new);
     assert_ne!(ops, [] as [fs_document::Op; 0]);
@@ -59,12 +65,15 @@ fn external_edit_moves_marks() {
 #[test]
 fn external_edit_deleting_text_removes_its_marks() {
     let mut d = Document::from_file_text("keep this and drop that end");
-    d.blocks[0].marks.add(Mark::new(
-        MarkKind::Passage,
-        14,
-        24,
-        MarkValue::Name("x".into()),
-    ));
+    d.blocks[0]
+        .marks
+        .add(Mark::new(
+            MarkKind::Passage,
+            14,
+            24,
+            MarkValue::Name("x".into()),
+        ))
+        .unwrap();
     let (_, inv) = import_external(&mut d, "keep this end");
     assert!(d.blocks[0].marks.is_empty());
     for op in &inv {
@@ -78,12 +87,15 @@ fn external_markdown_import_keeps_layers() {
     let mut d = import_markdown("# Title\n\nFirst paragraph with text.\n\nSecond paragraph.\n");
     // layer on the first paragraph
     let b1 = d.blocks[1].id;
-    d.blocks[1].marks.add(Mark::new(
-        MarkKind::Passage,
-        6,
-        15,
-        MarkValue::Name("para".into()),
-    ));
+    d.blocks[1]
+        .marks
+        .add(Mark::new(
+            MarkKind::Passage,
+            6,
+            15,
+            MarkValue::Name("para".into()),
+        ))
+        .unwrap();
     let ids: Vec<_> = d.blocks.iter().map(|b| b.id).collect();
     let new =
         "# Title\n\nFirst paragraph with **more** text.\n\nInserted block.\n\nSecond paragraph.\n";

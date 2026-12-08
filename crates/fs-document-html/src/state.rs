@@ -8,6 +8,7 @@ use crate::report::Report;
 use crate::resolve::{LinkResolver, MediaResolver};
 use crate::slug::Ids;
 use crate::words::Words;
+use fs_document::NobodySees;
 
 /// The strategies and settings of a render (read only).
 pub struct Env<'a> {
@@ -19,6 +20,8 @@ pub struct Env<'a> {
     pub raw: RawHtmlPolicy,
     /// Words of generated markup.
     pub words: Words,
+    /// The shared words of a mention; a page is read by anybody, so never names.
+    pub nobody: &'a NobodySees,
 }
 
 /// The collected state of one page.

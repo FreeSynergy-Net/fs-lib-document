@@ -8,7 +8,7 @@ use super::mention::MentionRow;
 use super::names::{self, DrawnText, MentionNames};
 use crate::doc::Block;
 use crate::id::Uuid;
-use crate::mark::{Mark, MarkKind, MarkSet};
+use crate::mark::{Mark, MarkSet};
 use crate::text::Text;
 use serde::{Deserialize, Serialize};
 
@@ -134,21 +134,16 @@ pub trait Inline: sealed::Parts {
         self.marks_ref()
     }
 
-    /// Add a mark, clamped and snapped to grapheme boundaries (the rule of [`Block::add_mark`]).
+    /// Add a mark, clamped to the text and snapped to grapheme-cluster boundaries (a range grows to whole clusters, a
+    /// point moves to the nearest boundary), so nobody can mark half an emoji or a combined letter. Merge kinds merge
+    /// as in [`MarkSet::add`].
     ///
     /// # Errors
-    /// The mark cannot stand here, or it is a mention over another mention.
+    /// The mark cannot stand here, or it is a mention over another mention. Nothing changes then.
     fn add_mark(&mut self, mark: Mark) -> Result<MarkId, InlineProblem> {
         self.takes_mark(&mark)?;
-        if !mark.fits() {
-            return Err(InlineProblem::Mark);
-        }
         let (text, marks) = self.parts_mut();
-        let mark = snapped(text, mark);
-        if !marks.takes(&mark) {
-            return Err(InlineProblem::Overlap);
-        }
-        Ok(marks.add(mark))
+        marks.add(snapped(text, mark))
     }
 
     /// Replace the chars `start..end`; marks follow. A mention touched in any part is removed as a whole, one without
@@ -176,7 +171,8 @@ pub trait Inline: sealed::Parts {
         text.insert(own.start, new);
         marks.on_splice(own.start, own.end, len);
         own.end = own.start + len;
-        marks.add(own);
+        // it stood here before the change: nothing to refuse
+        marks.insert(own);
         Ok(())
     }
 
@@ -230,19 +226,6 @@ fn breaks(text: &str) -> bool {
     ])
 }
 
-/// The mark kinds an inline text holds: those its stored form can carry.
-pub(super) fn held(kind: MarkKind) -> bool {
-    matches!(
-        kind,
-        MarkKind::Strong
-            | MarkKind::Emphasis
-            | MarkKind::Code
-            | MarkKind::Strike
-            | MarkKind::Link
-            | MarkKind::Mention
-    )
-}
-
 /// Pattern: Value Object - one paragraph with its marks, held inline in a record. No blocks, no history, no id.
 /// serde is the in-memory and clipboard form only, never the storage.
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
@@ -282,7 +265,7 @@ impl InlineText {
             return Err(InlineProblem::NotOneParagraph);
         }
         for (i, m) in marks.iter().enumerate() {
-            if !held(m.kind) || !m.fits() {
+            if !m.kind.spec().inline || !m.fits() {
                 return Err(InlineProblem::Mark);
             }
             if m.start > m.end
@@ -322,7 +305,7 @@ impl sealed::Parts for InlineText {
         Ok(())
     }
     fn takes_mark(&self, mark: &Mark) -> Result<(), InlineProblem> {
-        if held(mark.kind) {
+        if mark.kind.spec().inline {
             Ok(())
         } else {
             Err(InlineProblem::Mark)

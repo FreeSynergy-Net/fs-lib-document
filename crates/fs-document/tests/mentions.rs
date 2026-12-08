@@ -3,7 +3,8 @@
 use fs_document::{
     export_markdown, export_with, extract_links, extract_mentions, import_markdown, AltText, Block,
     Document, ExportOptions, Inline, InlineProblem, InlineText, LinkStyle, LinkValue, Mark,
-    MarkKind, MarkValue, MentionNames, MentionValue, Named, NobodySees, Op, Rank, Text, Told, Word,
+    MarkKind, MarkSet, MarkValue, MentionNames, MentionValue, Named, NobodySees, Op, Rank, Text,
+    Told, Word,
 };
 use fs_types::{BasicValue, CheckedName, Line, RecordAddress, ValueKindName};
 
@@ -13,6 +14,11 @@ fn value(id: &str) -> MentionValue {
     ))
     .unwrap();
     MentionValue::new(address, ValueKindName::parse("Location").unwrap()).unwrap()
+}
+
+fn words() -> NobodySees {
+    let line = |word| Line::plain(fs_types::Text::parse(word).unwrap());
+    NobodySees::with(line("hidden"), line("deleted"))
 }
 
 /// Knows `urn:shown` and the deleted `urn:gone`; `urn:hidden` and an unknown id get the same answer.
@@ -27,7 +33,7 @@ impl MentionNames for Reader {
         }
     }
     fn word(&self, kind: &ValueKindName, which: Word) -> Line {
-        NobodySees.word(kind, which)
+        words().word(kind, which)
     }
 }
 
@@ -48,7 +54,9 @@ fn text(t: &InlineText) -> String {
 
 fn doc(id: &str, alt: &str) -> Document {
     let mut block = Block::paragraph(&format!("in {alt} today"));
-    block.add_mark(Mark::mention(3, 3 + alt.chars().count(), value(id)));
+    block
+        .add_mark(Mark::mention(3, 3 + alt.chars().count(), value(id)))
+        .unwrap();
     let mut doc = Document::new();
     doc.blocks.push(block);
     doc
@@ -116,15 +124,17 @@ fn no_export_carries_a_record_address_or_a_name_nobody_asked_for() {
     }
     // a link to a record address loses the link, not its text
     let mut block = Block::paragraph("see here");
-    block.add_mark(Mark::new(
-        MarkKind::Link,
-        4,
-        8,
-        MarkValue::Link(LinkValue::new(
-            "freesynergy://local/net.example.place?id=urn:x",
-            LinkStyle::Inline,
-        )),
-    ));
+    block
+        .add_mark(Mark::new(
+            MarkKind::Link,
+            4,
+            8,
+            MarkValue::Link(LinkValue::new(
+                "freesynergy://local/net.example.place?id=urn:x",
+                LinkStyle::Inline,
+            )),
+        ))
+        .unwrap();
     let mut d = Document::new();
     d.blocks.push(block);
     assert_eq!(export_markdown(&d, ExportOptions::default()), "see here\n");
@@ -226,7 +236,7 @@ fn a_kind_and_value_that_do_not_fit_are_refused() {
     let mut t = InlineText::new(Text::new("ab")).unwrap();
     assert_eq!(t.add_mark(wrong.clone()), Err(InlineProblem::Mark));
     let mut block = Block::paragraph("ab");
-    block.add_mark(wrong.clone());
+    assert_eq!(block.add_mark(wrong.clone()), Err(InlineProblem::Mark));
     assert!(block.marks.is_empty());
     let written = serde_json::to_string(&wrong).unwrap();
     assert!(serde_json::from_str::<Mark>(&written).is_err());
@@ -268,4 +278,42 @@ fn removing_a_chip_is_one_undo_step() {
     assert_eq!(d, before);
     d.apply(&redo).unwrap();
     assert_eq!(extract_mentions(&d).len(), 0);
+}
+
+#[test]
+fn the_shared_words_are_data_and_say_where_the_alternative_text_goes() {
+    struct Gone(&'static str);
+    impl MentionNames for Gone {
+        fn told(&self, _: &MentionValue) -> Told {
+            Told::Gone
+        }
+        fn word(&self, kind: &ValueKindName, which: Word) -> Line {
+            let word = Line::plain(fs_types::Text::parse(self.0).unwrap());
+            NobodySees::with(Line::default(), word).word(kind, which)
+        }
+    }
+    let t = inline("gone").0;
+    assert_eq!(
+        t.drawn(&Gone("{{alt}} (weg)")).as_str(),
+        "in HH (weg), next door"
+    );
+    // without words nothing is invented
+    let d = doc("hidden", "");
+    assert_eq!(
+        d.blocks[0].drawn(&NobodySees::default()).as_str(),
+        "in  today"
+    );
+    assert_eq!(export_with(&d, &words()), "in hidden today\n");
+}
+
+#[test]
+fn a_set_says_what_it_does_not_take_and_stays_as_it_was() {
+    let mut set = MarkSet::new();
+    let first = set.add(Mark::mention(0, 4, value("shown"))).unwrap();
+    assert_eq!(
+        set.add(Mark::mention(2, 6, value("gone"))),
+        Err(InlineProblem::Overlap)
+    );
+    assert_eq!(set.len(), 1);
+    assert!(set.get(first).is_some());
 }

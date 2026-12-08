@@ -30,20 +30,26 @@ fn markdown_semantics() {
 #[test]
 fn layers_are_not_exported_by_default() {
     let mut d = import_markdown("Hello world\n");
-    d.blocks[0].marks.add(Mark::new(
-        MarkKind::Passage,
-        0,
-        5,
-        MarkValue::Name("greet".into()),
-    ));
-    d.blocks[0].marks.add(Mark::point(
-        MarkKind::Variable,
-        5,
-        MarkValue::Variable {
-            name: "who".into(),
-            ty: None,
-        },
-    ));
+    d.blocks[0]
+        .marks
+        .add(Mark::new(
+            MarkKind::Passage,
+            0,
+            5,
+            MarkValue::Name("greet".into()),
+        ))
+        .unwrap();
+    d.blocks[0]
+        .marks
+        .add(Mark::point(
+            MarkKind::Variable,
+            5,
+            MarkValue::Variable {
+                name: "who".into(),
+                ty: None,
+            },
+        ))
+        .unwrap();
     assert_eq!(
         export_markdown(&d, ExportOptions::default()),
         "Hello world\n"

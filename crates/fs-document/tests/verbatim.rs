@@ -2,6 +2,7 @@
 //! changed block is written anew and nothing else changes, and a stale source is never written.
 
 mod common;
+use fs_document::Inline as _;
 use fs_document::*;
 
 fn export(d: &Document) -> String {
@@ -130,7 +131,8 @@ fn a_stale_source_is_never_written() {
     }, "Title\n=====\n\nsome marked text here\n\n- a\n- b\n\n| a   | b |\n|-----|---|\n| 1   | 2 |\n\nlast\n");
     // mark added
     check_edit(src, |d| {
-        d.blocks[1].add_mark(Mark::new(MarkKind::Strong, 0, 4, MarkValue::None));
+        d.blocks[1].add_mark(Mark::new(MarkKind::Strong, 0, 4, MarkValue::None))
+        .unwrap();
     }, "Title\n=====\n\n**some** *marked* text here\n\n- a\n- b\n\n| a   | b |\n|-----|---|\n| 1   | 2 |\n\nlast\n");
     // list item added
     check_edit(src, |d| {

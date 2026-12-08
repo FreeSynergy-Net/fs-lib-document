@@ -8,18 +8,25 @@ use super::item::Mark;
 use super::kind::MarkKind;
 use super::set::MarkSet;
 use crate::id::{new_id, Uuid};
+use crate::inline::InlineProblem;
 use std::cmp::Reverse;
 
 impl MarkSet {
     /// Add a mark. Kinds with [`Overlap::Merge`] are merged with overlapping or touching
     /// marks of the same kind and value (the earliest id survives).
     ///
-    /// A mark whose kind and value do not fit, or a mention over another mention, is not taken. A new main mention
-    /// makes the former one plain.
-    pub fn add(&mut self, mut mark: Mark) -> Uuid {
-        if !self.takes(&mark) {
-            return mark.id;
-        }
+    /// A new main mention makes the former one plain.
+    ///
+    /// # Errors
+    /// The mark is not taken and the set stays as it is: [`InlineProblem::Mark`] (kind and value do not fit),
+    /// [`InlineProblem::Overlap`] (a mention over another mention).
+    pub fn add(&mut self, mark: Mark) -> Result<Uuid, InlineProblem> {
+        self.takes(&mark)?;
+        Ok(self.insert(mark))
+    }
+
+    /// Merge and sort in a mark that was already taken.
+    pub(crate) fn insert(&mut self, mut mark: Mark) -> Uuid {
         if mark.kind.is_unit() {
             mark.expand = mark.kind.behavior().expand();
         }
@@ -86,7 +93,7 @@ impl MarkSet {
     pub fn normalize(&mut self) {
         let old = std::mem::take(&mut self.marks);
         for m in old {
-            self.add(m);
+            self.insert(m);
         }
     }
 }

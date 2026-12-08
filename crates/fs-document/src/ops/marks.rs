@@ -7,6 +7,7 @@ use super::error::ApplyError;
 use super::op::Op;
 use crate::doc::{Block, Document};
 use crate::id::Uuid;
+use crate::inline::Inline;
 use crate::mark::{Mark, MarkSet};
 
 fn block(doc: &mut Document, id: Uuid) -> Result<&mut Block, ApplyError> {
@@ -26,10 +27,8 @@ pub(super) fn set(doc: &mut Document, id: Uuid, marks: &[Mark]) -> Result<Op, Ap
 pub(super) fn add(doc: &mut Document, id: Uuid, mark: &Mark) -> Result<Op, ApplyError> {
     let b = block(doc, id)?;
     let before = b.marks.as_slice().to_vec();
-    if !b.marks.takes(mark) {
-        return Err(ApplyError::MarkRefused(mark.id));
-    }
-    b.add_mark(mark.clone());
+    b.add_mark(mark.clone())
+        .map_err(|_| ApplyError::MarkRefused(mark.id))?;
     Ok(Op::SetMarks {
         block: id,
         marks: before,

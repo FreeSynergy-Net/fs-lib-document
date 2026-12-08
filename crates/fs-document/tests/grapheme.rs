@@ -1,5 +1,6 @@
 //! Grapheme-safe offsets: marks and edits never split a user-perceived character.
 
+use fs_document::Inline as _;
 use fs_document::*;
 mod common;
 use common::block_with;
@@ -48,12 +49,14 @@ fn mark_touching_two_clusters_covers_both() {
 #[test]
 fn point_marks_snap_to_the_nearest_boundary() {
     let mut b = Block::paragraph(&format!("a{FAMILY}b"));
-    b.add_mark(Mark::point(MarkKind::Variable, 2, MarkValue::None));
+    b.add_mark(Mark::point(MarkKind::Variable, 2, MarkValue::None))
+        .unwrap();
     b.add_mark(Mark::point(
         MarkKind::FootnoteRef,
         5,
         MarkValue::Name("n".into()),
-    ));
+    ))
+    .unwrap();
     let at: Vec<usize> = b.marks.iter().map(|m| m.start).collect();
     assert_eq!(at, [1, 6]);
 }

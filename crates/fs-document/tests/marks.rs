@@ -70,21 +70,25 @@ fn point_marks_and_deletion() {
 #[test]
 fn merge_and_unmark() {
     let mut s = MarkSet::new();
-    s.add(Mark::new(MarkKind::Strong, 0, 3, MarkValue::None));
-    s.add(Mark::new(MarkKind::Strong, 2, 6, MarkValue::None));
+    s.add(Mark::new(MarkKind::Strong, 0, 3, MarkValue::None))
+        .unwrap();
+    s.add(Mark::new(MarkKind::Strong, 2, 6, MarkValue::None))
+        .unwrap();
     assert_eq!(s.len(), 1);
     s.add(Mark::new(
         MarkKind::Link,
         0,
         3,
         MarkValue::Link(LinkValue::new("a", LinkStyle::Inline)),
-    ));
+    ))
+    .unwrap();
     s.add(Mark::new(
         MarkKind::Link,
         1,
         4,
         MarkValue::Link(LinkValue::new("a", LinkStyle::Inline)),
-    ));
+    ))
+    .unwrap();
     assert_eq!(s.len(), 3, "links never merge");
     s.unmark(MarkKind::Strong, 2, 4);
     let strongs: Vec<_> = s

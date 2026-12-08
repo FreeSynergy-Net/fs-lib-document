@@ -1,13 +1,16 @@
 //! Example: grapheme-safe marking and editing (ADR 0043 pending improvement).
 //!
 //! Pattern: Factory (Command) — `Document::edit_op` / `Block::add_mark` snap to clusters.
+use fs_document::Inline as _;
 use fs_document::{Block, Document, Mark, MarkKind, MarkValue};
 
 fn main() {
     let mut doc = Document::new();
     let mut block = Block::paragraph("Hi 👍🏽!");
     // chars: H i ' ' 👍 🏽 ! — offset 4 is inside the emoji; the mark grows to cover it whole
-    block.add_mark(Mark::new(MarkKind::Strong, 4, 5, MarkValue::None));
+    block
+        .add_mark(Mark::new(MarkKind::Strong, 4, 5, MarkValue::None))
+        .unwrap();
     let id = block.id;
     doc.blocks.push(block);
     let m = &doc.blocks[0].marks.as_slice()[0];

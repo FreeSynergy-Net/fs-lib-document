@@ -4,7 +4,7 @@
 //! `kind`, `start`, `end` and the payload of the kind). No mark id, no name, no alternative text outside `text`.
 
 use super::mention::{MentionValue, Rank};
-use super::text::{held, Inline, InlineProblem, InlineText};
+use super::text::{Inline, InlineProblem, InlineText};
 use crate::id::Uuid;
 use crate::mark::{LinkStyle, LinkValue, Mark, MarkValue, Registry};
 use crate::text::Text;
@@ -126,7 +126,7 @@ fn read_mark(piece: &Piece) -> Result<Mark, InlineProblem> {
     let word = r.needed("kind")?;
     let kind = Registry::all()
         .iter()
-        .find(|s| s.name == word && held(s.kind))
+        .find(|s| s.name == word && s.inline)
         .ok_or(InlineProblem::Mark)?
         .kind;
     let (start, end) = (r.offset("start")?, r.offset("end")?);

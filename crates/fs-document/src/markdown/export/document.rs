@@ -20,7 +20,8 @@ pub fn export_markdown(doc: &Document, opts: ExportOptions) -> String {
 }
 
 /// Export a document for a reader: each mention is written as what this reader is told (name, alternative text or
-/// shared word), never as an address. The other export functions write for [`NobodySees`].
+/// shared word), never as an address. The other export functions write for [`NobodySees`]
+/// without words; a host that has the shared words passes `NobodySees::with` here.
 #[must_use]
 pub fn export_with(doc: &Document, names: &dyn MentionNames) -> String {
     export_drawn(&for_export(&doc.blocks, names), ExportOptions::default()).0
@@ -81,7 +82,7 @@ pub fn export_markdown_report(doc: &Document, opts: ExportOptions) -> (String, E
 /// surroundings written anew, ever wider, and the whole document last.
 #[must_use]
 pub fn export_blocks_report(blocks: &[Block], opts: ExportOptions) -> (String, ExportReport) {
-    export_drawn(&for_export(blocks, &NobodySees), opts)
+    export_drawn(&for_export(blocks, &NobodySees::default()), opts)
 }
 
 /// Write blocks that hold no mention any more.

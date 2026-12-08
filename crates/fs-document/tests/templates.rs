@@ -27,14 +27,17 @@ fn templates() {
 
     // document template: bold placeholder keeps its bold, variable point gets filled
     let mut t = import_markdown("Dear **{{name}}**, welcome.\n");
-    t.blocks[0].marks.add(Mark::point(
-        MarkKind::Variable,
-        0,
-        MarkValue::Variable {
-            name: "greeting".into(),
-            ty: None,
-        },
-    ));
+    t.blocks[0]
+        .marks
+        .add(Mark::point(
+            MarkKind::Variable,
+            0,
+            MarkValue::Variable {
+                name: "greeting".into(),
+                ty: None,
+            },
+        ))
+        .unwrap();
     let v = Values::new(now)
         .set("name", "Ada Lovelace")
         .set("greeting", "Hi! ");

@@ -4,6 +4,7 @@
 
 mod common;
 use common::reads_back_as;
+use fs_document::Inline as _;
 use fs_document::*;
 
 fn export(d: &Document) -> String {
@@ -105,12 +106,14 @@ fn the_hash_covers_the_source_text_also_after_json() {
 #[test]
 fn a_layer_mark_does_not_invalidate_the_source() {
     let mut d = import_markdown("Title\n=====\n");
-    d.blocks[0].add_mark(Mark::new(
-        MarkKind::Passage,
-        0,
-        5,
-        MarkValue::Name("p".into()),
-    ));
+    d.blocks[0]
+        .add_mark(Mark::new(
+            MarkKind::Passage,
+            0,
+            5,
+            MarkValue::Name("p".into()),
+        ))
+        .unwrap();
     assert_eq!(export(&d), "Title\n=====\n");
 }
 

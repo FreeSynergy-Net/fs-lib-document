@@ -5,7 +5,7 @@
 
 use super::item::Mark;
 use crate::id::Uuid;
-use crate::inline::Rank;
+use crate::inline::{InlineProblem, Rank};
 use serde::{Deserialize, Serialize};
 use std::cmp::Reverse;
 
@@ -43,9 +43,15 @@ impl MarkSet {
         });
         Self { marks }
     }
-    /// Would [`MarkSet::add`] take this mark?
-    pub(crate) fn takes(&self, mark: &Mark) -> bool {
-        mark.fits() && !self.marks.iter().any(|m| m.collides(mark))
+    /// Why [`MarkSet::add`] would not take this mark.
+    pub(crate) fn takes(&self, mark: &Mark) -> Result<(), InlineProblem> {
+        if !mark.fits() {
+            return Err(InlineProblem::Mark);
+        }
+        if self.marks.iter().any(|m| m.collides(mark)) {
+            return Err(InlineProblem::Overlap);
+        }
+        Ok(())
     }
     /// All mentions to [`Rank::Plain`] but `main`.
     pub(crate) fn set_main(&mut self, main: Uuid) {

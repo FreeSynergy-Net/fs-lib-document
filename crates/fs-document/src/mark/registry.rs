@@ -23,6 +23,8 @@ pub struct KindSpec {
     pub point: bool,
     /// Layer only (not written to plain Markdown)?
     pub layer: bool,
+    /// Held by an [`crate::InlineText`]: its stored form can carry it.
+    pub inline: bool,
 }
 
 impl MarkBehavior for KindSpec {
@@ -50,6 +52,7 @@ const fn spec(
     overlap: Overlap,
     point: bool,
     layer: bool,
+    inline: bool,
 ) -> KindSpec {
     KindSpec {
         kind,
@@ -58,6 +61,7 @@ const fn spec(
         overlap,
         point,
         layer,
+        inline,
     }
 }
 
@@ -70,6 +74,7 @@ pub const REGISTRY: &[KindSpec] = &[
         Overlap::Merge,
         false,
         false,
+        true,
     ),
     spec(
         MarkKind::Emphasis,
@@ -78,6 +83,7 @@ pub const REGISTRY: &[KindSpec] = &[
         Overlap::Merge,
         false,
         false,
+        true,
     ),
     spec(
         MarkKind::Code,
@@ -86,6 +92,7 @@ pub const REGISTRY: &[KindSpec] = &[
         Overlap::Merge,
         false,
         false,
+        true,
     ),
     spec(
         MarkKind::Strike,
@@ -94,6 +101,7 @@ pub const REGISTRY: &[KindSpec] = &[
         Overlap::Merge,
         false,
         false,
+        true,
     ),
     spec(
         MarkKind::Link,
@@ -102,12 +110,14 @@ pub const REGISTRY: &[KindSpec] = &[
         Overlap::Multiple,
         false,
         false,
+        true,
     ),
     spec(
         MarkKind::Image,
         "image",
         Expand::None,
         Overlap::Multiple,
+        false,
         false,
         false,
     ),
@@ -118,6 +128,7 @@ pub const REGISTRY: &[KindSpec] = &[
         Overlap::Multiple,
         false,
         false,
+        false,
     ),
     spec(
         MarkKind::Passage,
@@ -126,6 +137,7 @@ pub const REGISTRY: &[KindSpec] = &[
         Overlap::Multiple,
         false,
         true,
+        false,
     ),
     spec(
         MarkKind::Variable,
@@ -134,6 +146,7 @@ pub const REGISTRY: &[KindSpec] = &[
         Overlap::Multiple,
         true,
         true,
+        false,
     ),
     spec(
         MarkKind::Explanation,
@@ -142,6 +155,7 @@ pub const REGISTRY: &[KindSpec] = &[
         Overlap::Multiple,
         false,
         true,
+        false,
     ),
     spec(
         MarkKind::FootnoteRef,
@@ -150,12 +164,14 @@ pub const REGISTRY: &[KindSpec] = &[
         Overlap::Multiple,
         true,
         false,
+        false,
     ),
     spec(
         MarkKind::Mention,
         "mention",
         Expand::None,
         Overlap::Multiple,
+        true,
         true,
         true,
     ),

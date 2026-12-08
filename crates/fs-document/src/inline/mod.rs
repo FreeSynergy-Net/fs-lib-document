@@ -15,4 +15,4 @@ pub use names::{DrawnText, MentionNames, Named, NobodySees, Told, Word};
 pub use text::{Inline, InlineProblem, InlineText, MarkId, NoSuchMention};
 
 pub(crate) use names::draw;
-pub(crate) use text::{edit, rows, snapped, whole_units};
+pub(crate) use text::{edit, rows, whole_units};

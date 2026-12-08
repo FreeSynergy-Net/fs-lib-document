@@ -1,6 +1,7 @@
 //! The JSON form of a document (what the wiki stores): every mark kind, points and ranges, block
 //! attributes and containers survive a round trip, also through `serde_json::Value`.
 
+use fs_document::Inline as _;
 use fs_document::*;
 
 fn marked() -> Document {
@@ -13,7 +14,8 @@ fn marked() -> Document {
         0,
         4,
         MarkValue::Name("warning".into()),
-    ));
+    ))
+    .unwrap();
     b.add_mark(Mark::new(
         MarkKind::Explanation,
         5,
@@ -21,7 +23,8 @@ fn marked() -> Document {
         MarkValue::Explanation {
             replacement: "my own words".into(),
         },
-    ));
+    ))
+    .unwrap();
     b.add_mark(Mark::point(
         MarkKind::Variable,
         3,
@@ -29,7 +32,8 @@ fn marked() -> Document {
             name: "who".into(),
             ty: Some("contact".into()),
         },
-    ));
+    ))
+    .unwrap();
     d
 }
 

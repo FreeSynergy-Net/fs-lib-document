@@ -45,9 +45,11 @@ fn marks_nest_properly_when_they_overlap() {
     use fs_document::{Block, BlockKind, Mark, MarkKind, MarkValue};
     let mut b = Block::new(BlockKind::Paragraph, "abcdef");
     b.marks
-        .add(Mark::new(MarkKind::Strong, 0, 4, MarkValue::None));
+        .add(Mark::new(MarkKind::Strong, 0, 4, MarkValue::None))
+        .unwrap();
     b.marks
-        .add(Mark::new(MarkKind::Emphasis, 2, 6, MarkValue::None));
+        .add(Mark::new(MarkKind::Emphasis, 2, 6, MarkValue::None))
+        .unwrap();
     let h = HtmlExporter::default().export_blocks(&[b]);
     assert_eq!(h, "<p><strong>ab<em>cd</em></strong><em>ef</em></p>\n");
 }
@@ -120,11 +122,13 @@ fn footnotes_are_numbered_by_first_reference_and_linked_back() {
 fn footnote_problems_are_reported() {
     use fs_document::{Block, Mark, MarkKind, MarkValue};
     let mut b = Block::paragraph("a");
-    b.marks.add(Mark::point(
-        MarkKind::FootnoteRef,
-        1,
-        MarkValue::Name("x".into()),
-    ));
+    b.marks
+        .add(Mark::point(
+            MarkKind::FootnoteRef,
+            1,
+            MarkValue::Name("x".into()),
+        ))
+        .unwrap();
     let p = HtmlExporter::default().render_blocks(&[b]);
     assert!(p
         .report
@@ -173,7 +177,7 @@ fn images_need_alt_text_and_stay_local() {
     use fs_document::{Block, LinkStyle, LinkValue, Mark, MarkKind, MarkValue};
     let img = |b: &mut Block, a: usize, e: usize, path: &str| {
         let v = MarkValue::Link(LinkValue::new(path, LinkStyle::Inline));
-        b.marks.add(Mark::new(MarkKind::Image, a, e, v));
+        b.marks.add(Mark::new(MarkKind::Image, a, e, v)).unwrap();
     };
     let mut b = Block::paragraph("ok x");
     img(&mut b, 0, 2, "b.png");
@@ -211,28 +215,34 @@ fn hard_break_and_soft_break() {
 fn layer_marks_are_not_exported() {
     use fs_document::{Block, BlockKind, Mark, MarkKind, MarkValue};
     let mut b = Block::new(BlockKind::Paragraph, "keep this");
-    b.marks.add(Mark::new(
-        MarkKind::Passage,
-        0,
-        4,
-        MarkValue::Name("p".into()),
-    ));
-    b.marks.add(Mark::new(
-        MarkKind::Explanation,
-        5,
-        9,
-        MarkValue::Explanation {
-            replacement: "other".into(),
-        },
-    ));
-    b.marks.add(Mark::point(
-        MarkKind::Variable,
-        4,
-        MarkValue::Variable {
-            name: "who".into(),
-            ty: None,
-        },
-    ));
+    b.marks
+        .add(Mark::new(
+            MarkKind::Passage,
+            0,
+            4,
+            MarkValue::Name("p".into()),
+        ))
+        .unwrap();
+    b.marks
+        .add(Mark::new(
+            MarkKind::Explanation,
+            5,
+            9,
+            MarkValue::Explanation {
+                replacement: "other".into(),
+            },
+        ))
+        .unwrap();
+    b.marks
+        .add(Mark::point(
+            MarkKind::Variable,
+            4,
+            MarkValue::Variable {
+                name: "who".into(),
+                ty: None,
+            },
+        ))
+        .unwrap();
     let p = HtmlExporter::default().render_blocks(&[b]);
     assert_eq!(p.body, "<p>keep this</p>\n");
     assert!(p

@@ -245,8 +245,12 @@ fn a_link_inside_a_link_is_not_nested() {
     use fs_document::{Block, LinkStyle, LinkValue, Mark, MarkKind, MarkValue};
     let l = |p: &str| MarkValue::Link(LinkValue::new(p, LinkStyle::Inline));
     let mut b = Block::paragraph("abcdef");
-    b.marks.add(Mark::new(MarkKind::Link, 0, 6, l("a.md")));
-    b.marks.add(Mark::new(MarkKind::Link, 2, 4, l("b.md")));
+    b.marks
+        .add(Mark::new(MarkKind::Link, 0, 6, l("a.md")))
+        .unwrap();
+    b.marks
+        .add(Mark::new(MarkKind::Link, 2, 4, l("b.md")))
+        .unwrap();
     let h = fs_document_html::HtmlExporter::default()
         .render_blocks(&[b])
         .body;

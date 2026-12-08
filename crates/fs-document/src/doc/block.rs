@@ -6,7 +6,7 @@
 use super::attrs::BlockAttrs;
 use super::block_kind::BlockKind;
 use crate::id::{new_id, Uuid};
-use crate::inline::{draw, edit, snapped, whole_units, NobodySees};
+use crate::inline::{draw, edit, whole_units, NobodySees};
 use crate::mark::{Mark, MarkSet};
 use crate::text::Text;
 use serde::{Deserialize, Serialize};
@@ -42,20 +42,12 @@ impl Block {
     }
 
     /// The block as somebody reads it who is shown no mention target: alternative text or shared word in place, no
-    /// mention mark and so no record address. For writers that have no names.
+    /// mention mark and so no record address. For writers that have no names; `nobody` brings the shared words.
     #[must_use]
-    pub fn for_nobody(&self) -> Self {
+    pub fn for_nobody(&self, nobody: &NobodySees) -> Self {
         let mut block = self.clone();
-        draw(&mut block.text, &mut block.marks, &NobodySees);
+        draw(&mut block.text, &mut block.marks, nobody);
         block
-    }
-
-    /// Add a mark, clamped to the text and snapped to grapheme-cluster boundaries (a range
-    /// grows to whole clusters, a point moves to the nearest boundary), so nobody can mark
-    /// half an emoji or a combined letter. Merge kinds merge as in [`MarkSet::add`], which also
-    /// says what is not taken ([`crate::Inline::add_mark`] reports it).
-    pub fn add_mark(&mut self, mark: Mark) -> Uuid {
-        self.marks.add(snapped(&self.text, mark))
     }
 
     /// Insert text; marks move per their expand rules (the rules of [`crate::Inline::replace`]).

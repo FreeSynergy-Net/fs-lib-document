@@ -5,6 +5,7 @@
 
 use super::mention::MentionValue;
 use crate::mark::MarkSet;
+use crate::template::find_placeholders;
 use crate::text::Text;
 use fs_types::{BasicValue, LanguageChain, Line, ValueKindName};
 
@@ -62,8 +63,34 @@ pub trait MentionNames {
 }
 
 /// Pattern: Null Object - a reader who is shown no target: what every output uses that was given no names.
-#[derive(Clone, Copy, Debug, Default)]
-pub struct NobodySees;
+///
+/// The shared words are data handed in by the host (`mention.hidden` / `mention.gone` of the text module). The
+/// `Default` has none: no word is invented here, a mention without an alternative text is then written as nothing.
+#[derive(Clone, Debug, Default)]
+pub struct NobodySees {
+    hidden: Line,
+    gone: Line,
+    languages: Option<LanguageChain>,
+}
+
+impl NobodySees {
+    /// With the shared words for a target that is not shown and for a deleted one.
+    #[must_use]
+    pub fn with(hidden: Line, gone: Line) -> Self {
+        Self {
+            hidden,
+            gone,
+            languages: None,
+        }
+    }
+
+    /// In the languages of this reader.
+    #[must_use]
+    pub fn in_languages(mut self, chain: LanguageChain) -> Self {
+        self.languages = Some(chain);
+        self
+    }
+}
 
 impl MentionNames for NobodySees {
     fn told(&self, _mention: &MentionValue) -> Told {
@@ -71,14 +98,14 @@ impl MentionNames for NobodySees {
     }
 
     fn word(&self, _kind: &ValueKindName, which: Word) -> Line {
-        // the untranslated default; the shared words `mention.hidden` / `mention.gone` are the text module's
-        let word = match which {
-            Word::Hidden => "hidden",
-            Word::Gone => "deleted",
-        };
-        fs_types::Text::parse(word)
-            .map(Line::plain)
-            .unwrap_or_default()
+        match which {
+            Word::Hidden => self.hidden.clone(),
+            Word::Gone => self.gone.clone(),
+        }
+    }
+
+    fn languages(&self) -> Option<&LanguageChain> {
+        self.languages.as_ref()
     }
 }
 
@@ -108,15 +135,27 @@ fn piece(mention: &MentionValue, alt: &str, names: &dyn MentionNames) -> String 
         Told::Name(told) => told.name().canonical(),
         Told::NotShown if alt.is_empty() => word(names, mention.kind(), Word::Hidden),
         Told::NotShown => alt.to_owned(),
-        Told::Gone => {
-            let gone = word(names, mention.kind(), Word::Gone);
-            if alt.is_empty() {
-                gone
-            } else {
-                format!("{gone} {alt}")
-            }
-        }
+        Told::Gone => beside(&word(names, mention.kind(), Word::Gone), alt),
     }
+}
+
+/// A word with the alternative text. Where it stands is part of the word (`{{alt}}`, the placeholder of
+/// [`crate::template`]); a word that names no place has it after itself.
+fn beside(word: &str, alt: &str) -> String {
+    let Some(place) = find_placeholders(word)
+        .into_iter()
+        .find(|p| p.name == "alt")
+    else {
+        let parts = [word, alt].map(str::to_owned);
+        return parts
+            .into_iter()
+            .filter(|part| !part.is_empty())
+            .collect::<Vec<_>>()
+            .join(" ");
+    };
+    let before: String = word.chars().take(place.start).collect();
+    let after: String = word.chars().skip(place.end).collect();
+    format!("{before}{alt}{after}").trim().to_owned()
 }
 
 /// Write what this reader reads over every mention and take the mention marks out; other marks follow.

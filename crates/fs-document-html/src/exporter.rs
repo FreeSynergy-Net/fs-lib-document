@@ -9,7 +9,7 @@ use crate::render::render_blocks;
 use crate::resolve::{AsWritten, LinkResolver, LocalMedia, MediaResolver};
 use crate::state::Env;
 use crate::words::Words;
-use fs_document::{Block, Document, Exporter};
+use fs_document::{Block, Document, Exporter, NobodySees};
 
 /// Writes HTML. `Default` is the standard: links as written, relative media only, the raw HTML
 /// allow-list, English words.
@@ -18,6 +18,7 @@ pub struct HtmlExporter {
     media: Box<dyn MediaResolver>,
     raw: RawHtmlPolicy,
     words: Words,
+    nobody: NobodySees,
 }
 
 impl Default for HtmlExporter {
@@ -32,6 +33,7 @@ pub struct HtmlExporterBuilder {
     media: Box<dyn MediaResolver>,
     raw: RawHtmlPolicy,
     lang: String,
+    nobody: NobodySees,
 }
 
 impl Default for HtmlExporterBuilder {
@@ -41,6 +43,7 @@ impl Default for HtmlExporterBuilder {
             media: Box::new(LocalMedia),
             raw: RawHtmlPolicy::default(),
             lang: "en".into(),
+            nobody: NobodySees::default(),
         }
     }
 }
@@ -70,6 +73,12 @@ impl HtmlExporterBuilder {
         self.lang = lang.to_string();
         self
     }
+    /// The shared words written for a mention (a page never gets names).
+    #[must_use]
+    pub fn mention_words(mut self, nobody: NobodySees) -> Self {
+        self.nobody = nobody;
+        self
+    }
     /// The exporter.
     #[must_use]
     pub fn build(self) -> HtmlExporter {
@@ -78,6 +87,7 @@ impl HtmlExporterBuilder {
             media: self.media,
             raw: self.raw,
             words: Words::for_lang(&self.lang),
+            nobody: self.nobody,
         }
     }
 }
@@ -96,6 +106,7 @@ impl HtmlExporter {
             media: self.media.as_ref(),
             raw: self.raw,
             words: self.words,
+            nobody: &self.nobody,
         };
         render_blocks(&env, blocks)
     }

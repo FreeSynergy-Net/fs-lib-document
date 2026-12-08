@@ -7,7 +7,7 @@ use fs_document::{Block, Document, Mark};
 pub fn block_with(text: &str, marks: Vec<Mark>) -> (Document, uuid::Uuid) {
     let mut b = Block::paragraph(text);
     for m in marks {
-        b.marks.add(m);
+        b.marks.add(m).unwrap();
     }
     let id = b.id;
     let mut d = Document::new();

@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Cut mentions in text, MT-1b (trait review MT-0 applied): the mark kind `Mention` with `MentionValue` (the marked range is the author's alternative text; no name stored), `Inline` (sealed; `Block` and `InlineText` are one) with `replace`, `set_alt`, `remove_mention`, `make_main`, `mention_rows`, `drawn`; a mention is one unit (never typed into, split or shrunk). `InlineText::to_whole`/`from_whole`; `MentionNames`/`NobodySees`; `export_with`; `extract_mentions` (never `LinkRow`s). Every Markdown and HTML export writes mentions as drawn text and drops links to a `freesynergy:` address. BREAKING before the first tag: `MarkKind` and `MarkValue` are `non_exhaustive`, `MdSyntax::Drawn`, `ApplyError::MarkRefused`. New dependency `fs-types` (pinned to an unreviewed revision: move to the tag before landing). Written with AI help (Claude Sonnet 5.5, worker).
+- Review fixes MT-1b B1-B3: `MarkSet::add` returns `Result`, `Block::add_mark` is gone (use `Inline::add_mark`, which returns `Result`); `NobodySees::with(hidden, gone)` takes the shared words as data (the default has none; a gone word may place the alternative text with `{{alt}}`), `Block::for_nobody` takes it, `HtmlExporterBuilder::mention_words`; `KindSpec::inline` replaces the list of kinds an inline text holds. `serde_json` 1.0.157. Written with AI help (Claude Sonnet 5.5, worker).
 
 ## 0.0.1 (not tagged)
 
