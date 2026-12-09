@@ -4,16 +4,22 @@
 //! [`crate::Document`] is blocks. A short field of another module holds one [`InlineText`], no document.
 
 mod alt;
+mod contract;
 mod mention;
 mod names;
+mod problem;
+mod rules;
 mod text;
 mod whole;
 mod words;
 
 pub use alt::AltText;
+pub use contract::{Inline, MarkId};
 pub use mention::{MentionRow, MentionValue, Rank};
 pub use names::{DrawnText, MentionNames, Named, NobodySees, Told, Word};
-pub use text::{Inline, InlineProblem, InlineText, MarkId, NoSuchMention};
+pub use problem::{InlineProblem, NoSuchMention};
+pub use text::InlineText;
 
+pub(crate) use contract::rows;
 pub(crate) use names::draw;
-pub(crate) use text::{edit, rows, whole_units};
+pub(crate) use rules::{edit, whole_units};
