@@ -11,5 +11,5 @@ repository = "https://github.com/FreeSynergy-Net/fs-document"
 homepage = "https://github.com/FreeSynergy-Net/fs-document"
 
 [workspace.dependencies]
-# Record address and value kind names of a mention. Pin on an unreviewed head: move to the tag before landing.
-fs-types = { version = "0.1.7", git = "https://github.com/FreeSynergy-Net/fs-kernel-types", rev = "51e16255213ecaf269a348c11675ef65623e7c55", features = ["serde"] }
+# Record address and value kind names of a mention.
+fs-types = { version = "0.1.8", registry = "freesynergy", features = ["serde"] }

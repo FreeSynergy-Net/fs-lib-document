@@ -36,5 +36,4 @@ allow-wildcard-paths = true
 [sources]
 unknown-registry = "deny"
 unknown-git = "deny"
-allow-git = ["https://github.com/FreeSynergy-Net/fs-kernel-types"]
-allow-registry = ["https://github.com/rust-lang/crates.io-index"]
+allow-registry = ["https://github.com/rust-lang/crates.io-index", "https://github.com/FreeSynergy-Net/fs-crates"]
