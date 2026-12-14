@@ -263,10 +263,37 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3f9eec918d3f24069decb9af1554cad7c880e2da24a9afd88aca000531ab82c1"
 
 [[package]]
-name = "fs-document"
-version = "0.0.1"
+name = "fs-kernel-types"
+version = "0.1.11"
+source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
+checksum = "6628d610c7fde58e9ffc7f2121b6ccd5beb1e2b05367457e6382c42d7be6fac2"
 dependencies = [
- "fs-types",
+ "capnp",
+ "chrono",
+ "geo-uri",
+ "idna",
+ "iri-string",
+ "jiff-tzdb",
+ "num-bigint",
+ "num-rational",
+ "num-traits",
+ "oxilangtag",
+ "percent-encoding",
+ "rust_decimal",
+ "semver",
+ "serde",
+ "strsim",
+ "strum",
+ "unicode-normalization",
+ "uuid",
+ "zeroize",
+]
+
+[[package]]
+name = "fs-lib-document"
+version = "0.0.2"
+dependencies = [
+ "fs-kernel-types",
  "proptest",
  "pulldown-cmark",
  "ropey",
@@ -279,18 +306,33 @@ dependencies = [
 ]
 
 [[package]]
-name = "fs-document-html"
-version = "0.0.1"
+name = "fs-lib-document-html"
+version = "0.0.2"
 dependencies = [
  "cap-fs-ext",
  "cap-std",
- "fs-document",
- "fs-types",
+ "fs-kernel-types",
+ "fs-lib-document",
  "libc",
  "proptest",
  "pulldown-cmark",
  "sha2",
  "tempfile",
+]
+
+[[package]]
+name = "fs-lib-document-site"
+version = "0.0.2"
+dependencies = [
+ "fs-kernel-types",
+ "fs-lib-document",
+ "fs-lib-document-html",
+ "mime_guess",
+ "serde",
+ "serde_json",
+ "sha2",
+ "tempfile",
+ "toml",
 ]
 
 [[package]]
@@ -302,45 +344,6 @@ dependencies = [
  "io-lifetimes",
  "rustix",
  "windows-sys 0.59.0",
-]
-
-[[package]]
-name = "fs-site"
-version = "0.0.1"
-dependencies = [
- "fs-document",
- "fs-document-html",
- "fs-types",
- "mime_guess",
- "serde",
- "serde_json",
- "sha2",
- "tempfile",
- "toml",
-]
-
-[[package]]
-name = "fs-types"
-version = "0.1.8"
-source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
-checksum = "3d1578909789825e5bba90c232c7f0cf6ee10670997d4e318a5437e369dabf77"
-dependencies = [
- "capnp",
- "chrono",
- "geo-uri",
- "idna",
- "iri-string",
- "jiff-tzdb",
- "oxilangtag",
- "percent-encoding",
- "rust_decimal",
- "semver",
- "serde",
- "strsim",
- "strum",
- "unicode-normalization",
- "uuid",
- "zeroize",
 ]
 
 [[package]]
@@ -646,6 +649,36 @@ checksum = "f7c44f8e672c00fe5308fa235f821cb4198414e1c77935c1ab6948d3fd78550e"
 dependencies = [
  "mime",
  "unicase",
+]
+
+[[package]]
+name = "num-bigint"
+version = "0.4.8"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "c89e69e7e0f03bea5ef08013795c25018e101932225a656383bd384495ecc367"
+dependencies = [
+ "num-integer",
+ "num-traits",
+]
+
+[[package]]
+name = "num-integer"
+version = "0.1.47"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "7ce2d95d4b3734dc35aa2f45e1aa22cd416814592a4f9d9205e11affd5b8e10b"
+dependencies = [
+ "num-traits",
+]
+
+[[package]]
+name = "num-rational"
+version = "0.4.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f83d14da390562dca69fc84082e73e548e1ad308d24accdedd2720017cb37824"
+dependencies = [
+ "num-bigint",
+ "num-integer",
+ "num-traits",
 ]
 
 [[package]]
