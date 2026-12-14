@@ -4,7 +4,7 @@
 //! site builder knows the pretty URLs and the media folder; the plain exporter does not).
 
 use crate::url::{is_relative, safe_link};
-use fs_document::LinkValue;
+use fs_lib_document::LinkValue;
 
 /// The answer of a [`LinkResolver`].
 #[derive(Clone, Debug, PartialEq, Eq)]

@@ -2,7 +2,7 @@
 //! case and the layout hints of the canonical writer.
 
 mod common;
-use fs_document::*;
+use fs_lib_document::*;
 
 fn export(d: &Document) -> String {
     export_markdown(d, ExportOptions::default())

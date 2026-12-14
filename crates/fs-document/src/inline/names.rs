@@ -8,22 +8,22 @@ use super::words;
 use crate::mark::MarkSet;
 use crate::template::find_placeholders;
 use crate::text::Text;
-use fs_types::{BasicValue, LanguageChain, Line, ValueKindName};
+use fs_kernel_types::{BasicValue, LanguageChain, Line, ValueKindName};
 
 /// Pattern: Value Object - the name of a target as its owner tells it to this reader.
 #[derive(Clone, Debug, PartialEq, Eq)]
-pub struct Named(fs_types::Text);
+pub struct Named(fs_kernel_types::Text);
 
 impl Named {
     /// This name.
     #[must_use]
-    pub fn new(name: fs_types::Text) -> Self {
+    pub fn new(name: fs_kernel_types::Text) -> Self {
         Self(name)
     }
 
     /// The name.
     #[must_use]
-    pub fn name(&self) -> &fs_types::Text {
+    pub fn name(&self) -> &fs_kernel_types::Text {
         &self.0
     }
 }
@@ -122,7 +122,7 @@ impl MentionNames for NobodySees {
 }
 
 fn replaced(mut given: Line, shipped: Line) -> Line {
-    let values: Vec<Option<fs_types::Text>> = given
+    let values: Vec<Option<fs_kernel_types::Text>> = given
         .languages()
         .map(|language| match language {
             None => given.untagged().cloned(),
@@ -132,7 +132,7 @@ fn replaced(mut given: Line, shipped: Line) -> Line {
                 .cloned(),
         })
         .collect();
-    let says_something = |v: &Option<fs_types::Text>| {
+    let says_something = |v: &Option<fs_kernel_types::Text>| {
         v.as_ref()
             .is_some_and(|v| !beside(&v.canonical(), "").trim().is_empty())
     };

@@ -1,5 +1,5 @@
 mod common;
-use fs_document::*;
+use fs_lib_document::*;
 use std::path::PathBuf;
 
 fn corpus() -> Vec<(String, String)> {

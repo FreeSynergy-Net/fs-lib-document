@@ -17,7 +17,7 @@ use crate::report::{BuildReport, Gate, Policy};
 use crate::source::{PageEntry, SiteSource};
 use crate::words::SiteWords;
 use crate::write::Writer;
-use fs_document_html::pass::Limits;
+use fs_lib_document_html::pass::Limits;
 use std::path::Path;
 use std::sync::Arc;
 use std::time::SystemTime;

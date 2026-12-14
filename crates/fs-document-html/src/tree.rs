@@ -3,7 +3,7 @@
 //! Pattern: Composite (rebuilt) — blocks carry their containers outermost first; consecutive
 //! blocks with the same instance at one depth form one group.
 
-use fs_document::{Block, Container};
+use fs_lib_document::{Block, Container};
 
 /// A leaf block or a group of nodes in one container.
 pub(crate) enum Node<'a> {

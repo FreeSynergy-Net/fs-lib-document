@@ -1,5 +1,5 @@
 //! The checks across sites: collisions, nesting, reserved names.
-use fs_site::{ConfigError, SiteConfig, SiteSet};
+use fs_lib_document_site::{ConfigError, SiteConfig, SiteSet};
 
 fn v2(extra_site: &str, names: &str) -> String {
     format!(

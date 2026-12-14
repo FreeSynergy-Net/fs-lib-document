@@ -8,8 +8,8 @@ use crate::gen;
 use crate::outfs::{Kind, Out};
 use crate::words::SiteWords;
 use crate::write::Writer;
-use fs_document_html::pass::MediaType;
-use fs_document_html::{render_page, HtmlPage, Navigation};
+use fs_lib_document_html::pass::MediaType;
+use fs_lib_document_html::{render_page, HtmlPage, Navigation};
 
 impl Writer<'_> {
     /// Language choice, 404, sitemap, robots, `site.toml`: what the user did not bring.

@@ -2,16 +2,16 @@
 
 mod mention_fixtures;
 
-use fs_document::{
+use fs_kernel_types::{BasicValue, Language, Line, ValueKindName};
+use fs_lib_document::{
     export_markdown, export_with, extract_links, extract_mentions, import_markdown, Block,
     Document, ExportOptions, Inline, LinkStyle, LinkValue, Mark, MarkKind, MarkValue, MentionNames,
     MentionValue, Named, NobodySees, Told, Word,
 };
-use fs_types::{BasicValue, Language, Line, ValueKindName};
 use mention_fixtures::{doc, inline};
 
 fn words() -> NobodySees {
-    let line = |word| Line::plain(fs_types::Text::parse(word).unwrap());
+    let line = |word| Line::plain(fs_kernel_types::Text::parse(word).unwrap());
     NobodySees::with(line("hidden"), line("deleted"))
 }
 
@@ -21,7 +21,7 @@ struct Reader;
 impl MentionNames for Reader {
     fn told(&self, mention: &MentionValue) -> Told {
         match mention.address().id().canonical().as_str() {
-            "urn:shown" => Told::Name(Named::new(fs_types::Text::parse("Hamburg").unwrap())),
+            "urn:shown" => Told::Name(Named::new(fs_kernel_types::Text::parse("Hamburg").unwrap())),
             "urn:gone" => Told::Gone,
             _ => Told::NotShown,
         }
@@ -128,7 +128,7 @@ fn the_shared_words_are_data_and_say_where_the_alternative_text_goes() {
             Told::Gone
         }
         fn word(&self, kind: &ValueKindName, which: Word) -> Line {
-            let word = Line::plain(fs_types::Text::parse(self.0).unwrap());
+            let word = Line::plain(fs_kernel_types::Text::parse(self.0).unwrap());
             NobodySees::with(Line::default(), word).word(kind, which)
         }
     }
@@ -149,7 +149,7 @@ fn without_words_of_a_host_a_point_mention_shows_the_shipped_hidden_word() {
 
 #[test]
 fn replaced_words_are_never_empty() {
-    let line = |w: &str| Line::plain(fs_types::Text::parse(w).unwrap());
+    let line = |w: &str| Line::plain(fs_kernel_types::Text::parse(w).unwrap());
     let d = doc("hidden", "");
     assert_eq!(
         export_with(&d, &NobodySees::with(line("secret"), line("gone"))),
@@ -162,7 +162,7 @@ fn replaced_words_are_never_empty() {
     let mut german = Line::default();
     german.set(
         Some(Language::parse("de").unwrap()),
-        fs_types::Text::parse("geheim").unwrap(),
+        fs_kernel_types::Text::parse("geheim").unwrap(),
     );
     let nobody = NobodySees::with(german, Line::default());
     assert_eq!(export_with(&d, &nobody), "in geheim today\n");

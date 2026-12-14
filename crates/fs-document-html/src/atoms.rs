@@ -7,8 +7,8 @@ use crate::escape;
 use crate::report::Problem;
 use crate::state::{Env, PageState};
 use crate::url::safe_link;
-use fs_document::markdown::HARD_BREAK;
-use fs_document::{Mark, MarkValue};
+use fs_lib_document::markdown::HARD_BREAK;
+use fs_lib_document::{Mark, MarkValue};
 
 pub(super) fn link_tag(env: &Env, st: &mut PageState, m: &Mark) -> Option<String> {
     let l = m.link()?;

@@ -4,8 +4,8 @@ mod golden_frame {
     include!("common/frame_fixture.rs");
 }
 use common::page;
-use fs_document_html::theme::CSS;
-use fs_document_html::{render_page, Csp, NavNode, Navigation};
+use fs_lib_document_html::theme::CSS;
+use fs_lib_document_html::{render_page, Csp, NavNode, Navigation};
 use golden_frame::frame;
 
 fn rendered() -> String {
@@ -169,7 +169,7 @@ fn same_input_same_bytes() {
 
 #[test]
 fn the_navigation_budget_is_kept_by_the_code_also_for_a_flat_folder() {
-    use fs_document_html::{NavNode, Navigation};
+    use fs_lib_document_html::{NavNode, Navigation};
     let kids: Vec<NavNode> = (0..5000)
         .map(|i| NavNode {
             title: format!("Page {i}"),

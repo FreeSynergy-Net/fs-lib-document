@@ -3,7 +3,7 @@
 //!
 //! Pattern: none (constants as data, one value per language; the entry without a language is the English one).
 
-use fs_types::{BasicValue, Language, Line, Text};
+use fs_kernel_types::{BasicValue, Language, Line, Text};
 
 type Entries = [(Option<&'static str>, &'static str)];
 

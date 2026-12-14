@@ -2,8 +2,8 @@
 //! folders, links between sites of one domain, the anchors of the page frame, the sitemap.
 mod common;
 use common::*;
-use fs_document_html::pass::PassError;
-use fs_site::{
+use fs_lib_document_html::pass::PassError;
+use fs_lib_document_site::{
     build, build_all, FileEntry, FolderSource, Listing, PageEntry, SiteConfig, SiteSource,
 };
 use std::cell::Cell;
@@ -218,7 +218,7 @@ fn the_package_files_of_wiki_and_landing_are_schema_2_with_two_ids() {
         ("", "/wiki")
     );
     // together they pass the checks across sites again (what the render step does)
-    fs_site::SiteSet::new(vec![landing, wiki]).expect("no collision");
+    fs_lib_document_site::SiteSet::new(vec![landing, wiki]).expect("no collision");
 }
 
 // ---- the anchors of the page frame ------------------------------------------------------

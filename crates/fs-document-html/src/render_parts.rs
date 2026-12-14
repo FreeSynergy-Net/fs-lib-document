@@ -23,7 +23,7 @@ impl<'n> Renderer<'_, 'n> {
             self.env.words.task_open
         };
         if let Some(Node::Leaf(b)) = kids.first().filter(
-            |n| matches!(n, Node::Leaf(b) if b.attrs.kind == fs_document::BlockKind::Paragraph),
+            |n| matches!(n, Node::Leaf(b) if b.attrs.kind == fs_lib_document::BlockKind::Paragraph),
         ) {
             if !tight {
                 out.push_str("<p>");

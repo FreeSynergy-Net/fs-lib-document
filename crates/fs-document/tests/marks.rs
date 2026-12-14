@@ -1,6 +1,6 @@
 //! Mark behaviour: expansion, points, merging, registry.
 
-use fs_document::*;
+use fs_lib_document::*;
 mod common;
 use common::{block_with, marks_of};
 
@@ -64,7 +64,7 @@ fn point_marks_and_deletion() {
         vec![Mark::point(MarkKind::Variable, 3, MarkValue::None)],
     );
     d.apply(&Op::delete_text(id, 1, 5)).unwrap();
-    assert_eq!(marks_of(&d), [] as [fs_document::Mark; 0]);
+    assert_eq!(marks_of(&d), [] as [fs_lib_document::Mark; 0]);
 }
 
 #[test]

@@ -48,7 +48,7 @@ fn for_export(blocks: &[Block], names: &dyn MentionNames) -> Vec<Block> {
 fn is_record_address(path: &str) -> bool {
     path.trim_start()
         .split_once(':')
-        .is_some_and(|(scheme, _)| scheme.eq_ignore_ascii_case(fs_types::RECORD_SCHEME))
+        .is_some_and(|(scheme, _)| scheme.eq_ignore_ascii_case(fs_kernel_types::RECORD_SCHEME))
 }
 
 /// What one pass of writing did.

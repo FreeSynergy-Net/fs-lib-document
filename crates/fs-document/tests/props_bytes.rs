@@ -5,7 +5,7 @@
 //! No source is skipped: what the canonical writer cannot say is listed in `explained`.
 
 mod common;
-use fs_document::*;
+use fs_lib_document::*;
 use proptest::prelude::*;
 use std::collections::HashMap;
 

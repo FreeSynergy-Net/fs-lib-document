@@ -2,8 +2,8 @@
 //! changed block is written anew and nothing else changes, and a stale source is never written.
 
 mod common;
-use fs_document::Inline as _;
-use fs_document::*;
+use fs_lib_document::Inline as _;
+use fs_lib_document::*;
 
 fn export(d: &Document) -> String {
     export_markdown(d, ExportOptions::default())
@@ -137,7 +137,7 @@ fn a_stale_source_is_never_written() {
     // list item added
     check_edit(src, |d| {
         let mut b = d.blocks[2].clone();
-        b.id = fs_document::Block::paragraph("").id;
+        b.id = fs_lib_document::Block::paragraph("").id;
         b.attrs.source = None;
         b.attrs.extra.insert("glue".into(), "1".into());
         if let Container::Item { inst, .. } = &mut b.attrs.containers[0] {

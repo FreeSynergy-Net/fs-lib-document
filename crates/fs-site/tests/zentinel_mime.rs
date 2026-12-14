@@ -3,7 +3,7 @@
 //! `from_path(path).first_or_octet_stream()`; Cargo.lock of `26.11_2` pins 2.0.5). The same crate,
 //! at the same version, is the dev-dependency here, so this is the table the server uses, not a
 //! copy of it. A Zentinel update that changes `mime_guess` shows here (version pin).
-use fs_document_html::pass::MediaType;
+use fs_lib_document_html::pass::MediaType;
 
 const EXTENSIONS: [&str; 18] = [
     "html",

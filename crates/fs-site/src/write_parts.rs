@@ -8,8 +8,8 @@ use crate::outfs::{hex, Entry, Kind};
 use crate::report::BuildReport;
 use crate::source::FileEntry;
 use crate::write::{problem, Writer};
-use fs_document_html::pass::{copy_from, PassPath};
-use fs_document_html::theme;
+use fs_lib_document_html::pass::{copy_from, PassPath};
+use fs_lib_document_html::theme;
 use sha2::{Digest, Sha256};
 use std::collections::BTreeSet;
 

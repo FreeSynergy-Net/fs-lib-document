@@ -5,7 +5,7 @@
 mod common;
 
 use common::canonical;
-use fs_document::{
+use fs_lib_document::{
     export_markdown, find_components, import_markdown, ComponentSpec, DataSource, ExportOptions,
 };
 use serde_json::json;

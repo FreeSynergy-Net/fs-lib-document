@@ -1,7 +1,7 @@
 //! A block that cannot be written so that it reads back exactly does not drag its untouched
 //! neighbours along: they stay byte for byte, and the block is reported as inexact.
 
-use fs_document::*;
+use fs_lib_document::*;
 
 const FILE: &str = "Title\n=====\n\n1. x\n1. y\n\n[z][q]\n\n| a   | b |\n|-----|---|\n| 1   | 2 |\n\n~~~ rust\nfn main() {}\n~~~\n\n[q]: /k\n\n";
 
@@ -97,7 +97,7 @@ fn a_clean_edit_has_an_empty_report() {
     d.blocks[1].splice(0, 4, "other");
     let (out, report) = export(&d);
     assert_eq!(out, "# T\n\nother words\n");
-    assert_eq!(report.inexact, [] as [fs_document::Inexact; 0]);
+    assert_eq!(report.inexact, [] as [fs_lib_document::Inexact; 0]);
 }
 
 #[test]

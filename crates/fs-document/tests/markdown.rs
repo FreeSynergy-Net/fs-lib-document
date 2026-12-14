@@ -1,6 +1,6 @@
 //! Markdown semantics and escaping.
 
-use fs_document::*;
+use fs_lib_document::*;
 mod common;
 
 #[test]

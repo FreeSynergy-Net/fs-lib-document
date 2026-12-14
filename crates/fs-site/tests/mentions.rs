@@ -2,10 +2,12 @@
 
 mod common;
 use common::{fixtures, opts, snapshot};
-use fs_document::{Block, Document, Inline, Mark, MentionValue};
-use fs_document_html::pass::PassError;
-use fs_site::{build, FileEntry, FolderSource, Listing, PageEntry, SiteConfig, SiteSource};
-use fs_types::{CheckedName, RecordAddress, ValueKindName};
+use fs_kernel_types::{CheckedName, RecordAddress, ValueKindName};
+use fs_lib_document::{Block, Document, Inline, Mark, MentionValue};
+use fs_lib_document_html::pass::PassError;
+use fs_lib_document_site::{
+    build, FileEntry, FolderSource, Listing, PageEntry, SiteConfig, SiteSource,
+};
 use std::io::Read;
 
 /// `in  today` with a mention without alternative text.

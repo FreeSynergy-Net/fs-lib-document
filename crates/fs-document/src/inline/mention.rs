@@ -5,7 +5,7 @@
 //! ([`MentionNames`]). Deviation from AS2 `Mention`: no `name`.
 
 use crate::id::Uuid;
-use fs_types::{CheckedName, RecordAddress, RelativeTo, TypeProblem, ValueKindName};
+use fs_kernel_types::{CheckedName, RecordAddress, RelativeTo, TypeProblem, ValueKindName};
 use serde::{Deserialize, Serialize};
 
 /// Pattern: Value Object - whether the person marked this mention as the main one (an event's place). A closed set.

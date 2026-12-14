@@ -1,6 +1,6 @@
 //! `site.toml`: schema 1 and 2, counter-tests against injection and breakout, and the checks
 //! across sites. Host names are fixtures only.
-use fs_site::{ConfigError, Host, SiteConfig};
+use fs_lib_document_site::{ConfigError, Host, SiteConfig};
 
 fn v2(extra_site: &str, names: &str) -> String {
     format!(
@@ -135,7 +135,7 @@ fn the_host_is_written_once_a_second_host_field_is_an_unknown_key() {
 
 #[test]
 fn csp_areas_decide_per_folder() {
-    use fs_site::CspMode;
+    use fs_lib_document_site::CspMode;
     let base = v2("", &names("example.test"));
     let t = format!("{base}[csp]\nmode = \"static\"\n[[csp.area]]\npath = \"/apps\"\nmode = \"passthrough\"\n[[csp.area]]\npath = \"/apps/quiet\"\nmode = \"static\"\n");
     let c = SiteConfig::parse(&t).unwrap();

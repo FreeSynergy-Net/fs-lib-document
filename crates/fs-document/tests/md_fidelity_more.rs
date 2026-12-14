@@ -1,7 +1,7 @@
 //! Canonical writer fidelity, should-fix items of the review; see `md_fidelity.rs`.
 mod common;
 use common::{assert_stable, canon_rt};
-use fs_document::*;
+use fs_lib_document::*;
 
 fn first(src: &str) -> Block {
     import_markdown(src).blocks.remove(0)

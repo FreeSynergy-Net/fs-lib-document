@@ -1,9 +1,9 @@
 //! Raw HTML, link schemes and injection: what must never reach the output.
 mod common;
 use common::{html, page};
-use fs_document::{import_markdown, Document, Exporter};
-use fs_document_html::url::{is_relative, safe_link};
-use fs_document_html::{HtmlExporterBuilder, Problem, RawHtmlPolicy};
+use fs_lib_document::{import_markdown, Document, Exporter};
+use fs_lib_document_html::url::{is_relative, safe_link};
+use fs_lib_document_html::{HtmlExporterBuilder, Problem, RawHtmlPolicy};
 use proptest::prelude::*;
 
 #[test]
@@ -173,7 +173,7 @@ fn balanced(h: &str) -> bool {
 }
 
 fn check(doc: &Document) {
-    let h = fs_document_html::HtmlExporter::default().export(doc);
+    let h = fs_lib_document_html::HtmlExporter::default().export(doc);
     let l = h.to_ascii_lowercase();
     assert!(
         !l.contains("<script") && !l.contains("<iframe") && !l.contains("<style"),
@@ -205,14 +205,14 @@ proptest! {
 }
 
 struct Evil;
-impl fs_document_html::LinkResolver for Evil {
-    fn resolve(&self, _: &fs_document::LinkValue) -> fs_document_html::LinkTarget {
-        fs_document_html::LinkTarget::Href("javascript:alert(1)".into())
+impl fs_lib_document_html::LinkResolver for Evil {
+    fn resolve(&self, _: &fs_lib_document::LinkValue) -> fs_lib_document_html::LinkTarget {
+        fs_lib_document_html::LinkTarget::Href("javascript:alert(1)".into())
     }
 }
-impl fs_document_html::MediaResolver for Evil {
-    fn resolve(&self, _: &fs_document::LinkValue) -> Option<fs_document_html::MediaTarget> {
-        Some(fs_document_html::MediaTarget {
+impl fs_lib_document_html::MediaResolver for Evil {
+    fn resolve(&self, _: &fs_lib_document::LinkValue) -> Option<fs_lib_document_html::MediaTarget> {
+        Some(fs_lib_document_html::MediaTarget {
             src: "javascript:alert(1)".into(),
             width: None,
             height: None,
@@ -242,7 +242,7 @@ fn a_resolver_cannot_bring_in_an_unsafe_address() {
 
 #[test]
 fn a_link_inside_a_link_is_not_nested() {
-    use fs_document::{Block, LinkStyle, LinkValue, Mark, MarkKind, MarkValue};
+    use fs_lib_document::{Block, LinkStyle, LinkValue, Mark, MarkKind, MarkValue};
     let l = |p: &str| MarkValue::Link(LinkValue::new(p, LinkStyle::Inline));
     let mut b = Block::paragraph("abcdef");
     b.marks
@@ -251,7 +251,7 @@ fn a_link_inside_a_link_is_not_nested() {
     b.marks
         .add(Mark::new(MarkKind::Link, 2, 4, l("b.md")))
         .unwrap();
-    let h = fs_document_html::HtmlExporter::default()
+    let h = fs_lib_document_html::HtmlExporter::default()
         .render_blocks(&[b])
         .body;
     assert_eq!(h, "<p><a href=\"a.md\">abcdef</a></p>\n");

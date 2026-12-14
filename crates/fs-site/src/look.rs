@@ -8,7 +8,7 @@
 use crate::error::ConfigError;
 use crate::host::name_char_bad;
 use crate::walk::url_segment_ok;
-use fs_document_html::pass::PassPath;
+use fs_lib_document_html::pass::PassPath;
 use serde::Deserialize;
 use std::collections::BTreeMap;
 

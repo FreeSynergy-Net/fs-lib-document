@@ -1,4 +1,4 @@
-use fs_document_html::{Alternate, Csp, Frame, NavNode, Navigation};
+use fs_lib_document_html::{Alternate, Csp, Frame, NavNode, Navigation};
 
 pub fn frame() -> Frame {
     let n = |t: &str, h: &str, c: Vec<NavNode>| NavNode { title: t.into(), href: h.into(), children: c };

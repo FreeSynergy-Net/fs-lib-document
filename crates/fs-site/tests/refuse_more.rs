@@ -1,7 +1,7 @@
 //! More refusals: nested sites and per-folder rules (continued from `refuse.rs`).
 mod common;
 use common::*;
-use fs_site::build_all;
+use fs_lib_document_site::build_all;
 use std::fs;
 
 #[test]

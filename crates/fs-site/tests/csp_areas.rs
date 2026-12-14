@@ -2,7 +2,7 @@
 //! looser than the site's unless `allow_loosen = true` (then the build warns).
 mod common;
 use common::*;
-use fs_site::{build, FolderSource, SiteConfig};
+use fs_lib_document_site::{build, FolderSource, SiteConfig};
 use std::fs;
 
 const STRICT_AREA: &str = "default-src 'self'; script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; img-src 'none'";
@@ -25,7 +25,7 @@ fn csp_of(out: &std::path::Path, page: &str) -> String {
     h[i..i + h[i..].find('"').unwrap()].to_string()
 }
 
-fn built(t: &tempfile::TempDir) -> (std::path::PathBuf, fs_site::BuildReport) {
+fn built(t: &tempfile::TempDir) -> (std::path::PathBuf, fs_lib_document_site::BuildReport) {
     let out = t.path().join("_o");
     let r = build(&FolderSource::open(t.path()).unwrap(), &out, &opts()).expect("builds");
     (out, r)

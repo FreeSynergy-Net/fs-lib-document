@@ -2,14 +2,14 @@
 //!
 //! Pattern: Value Object, checked once.
 
-use fs_types::{BasicValue, TypeProblem};
+use fs_kernel_types::{BasicValue, TypeProblem};
 
 /// Pattern: Value Object - what a reader reads who is not shown the target: one line, no line break, no U+FFFC.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct AltText(String);
 
 impl AltText {
-    /// The line as typed (trimmed, NFC: the rules of [`fs_types::Text`]).
+    /// The line as typed (trimmed, NFC: the rules of [`fs_kernel_types::Text`]).
     ///
     /// # Errors
     /// `Empty`, `Character`, `TooLong`.
@@ -17,7 +17,7 @@ impl AltText {
         if typed.contains('\u{FFFC}') {
             return Err(TypeProblem::Character);
         }
-        fs_types::Text::parse(typed).map(|t| Self(t.canonical()))
+        fs_kernel_types::Text::parse(typed).map(|t| Self(t.canonical()))
     }
 
     /// The line.

@@ -6,7 +6,7 @@
 //! editor building blocks in fs-components (`fs-components-editor`).
 
 mod common;
-use fs_document::*;
+use fs_lib_document::*;
 
 const FIXTURE: &str = include_str!("corpus/user-gfm-2026-11-14.md");
 

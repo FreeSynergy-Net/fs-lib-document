@@ -1,8 +1,8 @@
 //! The JSON form of a document (what the wiki stores): every mark kind, points and ranges, block
 //! attributes and containers survive a round trip, also through `serde_json::Value`.
 
-use fs_document::Inline as _;
-use fs_document::*;
+use fs_lib_document::Inline as _;
+use fs_lib_document::*;
 
 fn marked() -> Document {
     let mut d = import_markdown(

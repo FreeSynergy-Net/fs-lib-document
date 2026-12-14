@@ -10,8 +10,8 @@ use crate::escape;
 use crate::raw::Cleaner;
 use crate::report::Problem;
 use crate::state::{Env, PageState};
-use fs_document::markdown::HARD_BREAK;
-use fs_document::{Mark, MarkKind, MarkValue};
+use fs_lib_document::markdown::HARD_BREAK;
+use fs_lib_document::{Mark, MarkKind, MarkValue};
 
 struct Open {
     end: usize,

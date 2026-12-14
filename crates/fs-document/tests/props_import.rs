@@ -1,7 +1,7 @@
 //! Property tests: external import reproduces its target; Markdown model is stable.
 
 mod common;
-use fs_document::*;
+use fs_lib_document::*;
 use proptest::prelude::*;
 
 proptest! {

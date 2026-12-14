@@ -6,7 +6,7 @@
 //! the slowest import-export.
 //!
 //! Pattern: Facade usage — only the crate root API.
-use fs_document::{export_markdown, import_markdown, BlockKind, Document, ExportOptions};
+use fs_lib_document::{export_markdown, import_markdown, BlockKind, Document, ExportOptions};
 use pulldown_cmark::{html::push_html, Parser};
 use std::time::Instant;
 

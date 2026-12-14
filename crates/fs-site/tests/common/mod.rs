@@ -1,6 +1,6 @@
 //! Helpers shared by the build tests.
 #![allow(dead_code)]
-use fs_site::{build, build_all, BuildOptions, FolderSource, SiteError};
+use fs_lib_document_site::{build, build_all, BuildOptions, FolderSource, SiteError};
 use std::collections::BTreeMap;
 use std::fs;
 use std::path::{Path, PathBuf};

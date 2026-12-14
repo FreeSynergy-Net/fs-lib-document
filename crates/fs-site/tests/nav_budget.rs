@@ -2,7 +2,7 @@
 //! tree; where the navigation was cut, a hint leads to the contents page.
 mod common;
 use common::*;
-use fs_site::{build, FolderSource};
+use fs_lib_document_site::{build, FolderSource};
 use std::fs;
 
 fn built(t: &tempfile::TempDir) -> std::path::PathBuf {

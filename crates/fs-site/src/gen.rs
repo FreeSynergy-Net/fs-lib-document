@@ -6,8 +6,8 @@
 use crate::config::{Lang, SiteConfig};
 use crate::index::page_url;
 use crate::outfs::{hex, Entry};
-use fs_document_html::escape::{attr_string, text_string};
-use fs_document_html::words::autonym;
+use fs_lib_document_html::escape::{attr_string, text_string};
+use fs_lib_document_html::words::autonym;
 use serde_json::{json, Value};
 use std::collections::BTreeMap;
 

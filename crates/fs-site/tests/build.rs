@@ -1,7 +1,7 @@
 //! The builder on fixture sites: golden files per site, byte equality of passed files, determinism.
 mod common;
 use common::*;
-use fs_site::{build, build_all, FolderSource};
+use fs_lib_document_site::{build, build_all, FolderSource};
 use sha2::{Digest, Sha256};
 use std::fs;
 use std::time::{Duration, UNIX_EPOCH};

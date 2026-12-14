@@ -1,13 +1,13 @@
 //! The navigation tree of one language, and its full rendering on the contents page.
 //!
-//! Pattern: Builder of a Composite ([`fs_document_html::NavNode`]). A page hangs under its nearest
+//! Pattern: Builder of a Composite ([`fs_lib_document_html::NavNode`]). A page hangs under its nearest
 //! existing ancestor; siblings are ordered by the `.pages` position, then naturally (numbers in
 //! names count as numbers: `2` before `10`).
 
 use crate::config::Lang;
 use crate::index::page_url;
-use fs_document_html::escape;
-use fs_document_html::{NavNode, Navigation};
+use fs_lib_document_html::escape;
+use fs_lib_document_html::{NavNode, Navigation};
 use std::cmp::Ordering;
 use std::collections::HashMap;
 

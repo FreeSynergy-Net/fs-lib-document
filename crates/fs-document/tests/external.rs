@@ -1,6 +1,6 @@
 //! External edits become ops that keep layers.
 
-use fs_document::*;
+use fs_lib_document::*;
 mod common;
 
 #[allow(clippy::many_single_char_names)] // short fixture names (a, b, d, s)
@@ -33,7 +33,7 @@ fn external_edit_moves_marks() {
         .unwrap();
     let new = "// header\nfn main() {\n    let name = 1;\n    let other = 2;\n}\n";
     let (ops, inv) = import_external(&mut d, new);
-    assert_ne!(ops, [] as [fs_document::Op; 0]);
+    assert_ne!(ops, [] as [fs_lib_document::Op; 0]);
     assert_eq!(d.raw_text().unwrap(), new);
     let b = &d.blocks[0];
     let p = b

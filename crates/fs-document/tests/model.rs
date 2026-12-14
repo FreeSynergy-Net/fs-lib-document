@@ -1,6 +1,6 @@
 //! Anchors and serde round trip of the model.
 
-use fs_document::*;
+use fs_lib_document::*;
 mod common;
 
 #[test]

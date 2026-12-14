@@ -1,8 +1,10 @@
 //! Hardening probes: the longest host name, and a file that changes between the check and the copy.
 mod common;
 use common::*;
-use fs_document_html::pass::PassError;
-use fs_site::{build, FileEntry, FolderSource, Host, Listing, PageEntry, SiteConfig, SiteSource};
+use fs_lib_document_html::pass::PassError;
+use fs_lib_document_site::{
+    build, FileEntry, FolderSource, Host, Listing, PageEntry, SiteConfig, SiteSource,
+};
 use std::cell::Cell;
 use std::io::{Cursor, Read};
 

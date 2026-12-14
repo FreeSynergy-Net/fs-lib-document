@@ -11,8 +11,8 @@ use crate::outfs::hex;
 use crate::report::{BuildReport, Gate, Policy};
 use crate::sites::GENERATED_TOP;
 use crate::source::{Area, FileEntry, PageEntry, SiteSource};
-use fs_document_html::pass::{measure, Limits, MediaType, PassSet};
-use fs_document_html::{HtmlExporterBuilder, HtmlPage, Problem};
+use fs_lib_document_html::pass::{measure, Limits, MediaType, PassSet};
+use fs_lib_document_html::{HtmlExporterBuilder, HtmlPage, Problem};
 use std::collections::BTreeSet;
 use std::sync::Arc;
 
@@ -221,7 +221,7 @@ pub(crate) fn loosened_areas(cfg: &SiteConfig, rep: &mut BuildReport) {
     let site = cfg
         .csp_policy
         .as_deref()
-        .or_else(|| fs_document_html::Csp::Strict.content())
+        .or_else(|| fs_lib_document_html::Csp::Strict.content())
         .unwrap_or_default();
     for a in &cfg.csp_areas {
         if a.policy

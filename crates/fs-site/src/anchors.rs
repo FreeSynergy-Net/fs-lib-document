@@ -37,7 +37,7 @@ pub(crate) fn check_anchors(
                 // the ids of the page frame are anchors of every page
                 ids(&r.html.body)
                     .into_iter()
-                    .chain([fs_document_html::FRAME_MAIN_ID])
+                    .chain([fs_lib_document_html::FRAME_MAIN_ID])
                     .collect(),
             )
         })

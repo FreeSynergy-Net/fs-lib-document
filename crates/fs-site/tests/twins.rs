@@ -1,7 +1,7 @@
 //! Sites of other domains in one run: one folder per id; the same id is refused before anything is written.
 mod common;
 use common::*;
-use fs_site::build_all;
+use fs_lib_document_site::build_all;
 use std::fs;
 
 fn site(root: &std::path::Path, dir: &str, id: &str, host: &str, prefix: &str) {
