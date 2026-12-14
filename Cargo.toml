@@ -5,11 +5,11 @@ members = ["crates/fs-document", "crates/fs-document-html", "crates/fs-site"]
 [workspace.package]
 edition = "2021"
 license = "MIT OR Apache-2.0"
-version = "0.0.1"
+version = "0.0.2"
 rust-version = "1.89"
 repository = "https://github.com/FreeSynergy-Net/fs-document"
 homepage = "https://github.com/FreeSynergy-Net/fs-document"
 
 [workspace.dependencies]
 # Record address and value kind names of a mention.
-fs-kernel-types = { version = "0.1.8", registry = "freesynergy", features = ["serde"] }
+fs-kernel-types = { version = "0.1.12", registry = "freesynergy", features = ["serde"] }
