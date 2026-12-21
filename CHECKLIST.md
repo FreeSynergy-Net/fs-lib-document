@@ -1,0 +1,30 @@
+# Open work – fs-lib-document
+
+Open items for this repo. Done = tick the line in the same commit that does the work.
+
+- [ ] 21.12. Add a checklist file · No CHECKLIST.md on origin
+- [ ] 21.12. Block and mark kinds as objects in the document library · one object per kind (word, check, text form, component); tables, images and embeds stop falling into a raw kind
+- [ ] 21.12. Can the link target become a record address without breaking wiki links · unverified; the plan keeps the old link value and adds the mention value beside it
+- [ ] 21.12. Can the mark kind be added without touching every match · unverified whether the mark enum takes a new kind by its registry alone
+- [ ] 21.12. Choose the document library · The external markdown library loses data on round trips (links, code blocks, front matter, tables, styles, quotes); decide whether to use it at all or keep our own reader, which keeps the source text (decision needed)
+- [ ] 21.12. Document marks, blocks, containers and media types grow · the look (Word and ODT formatting) needs underline, colour and similar marks; the media-type list is an allow-list and security relevant; decision together with the texts cut (decision needed)
+- [ ] 21.12. Document media types as data · seventeen types, six functions and an allow list; security-relevant (what passes through); together with the HTML filter card
+- [ ] 21.12. Empty fenced block gains a blank line · Two blocks in two files gain an empty line on write
+- [ ] 21.12. Enum match candidates to objects · 9 kind-A; inline marks, block kinds, media types, container kinds, document operations
+- [ ] 21.12. HTML export drops comments silently · Comments are removed without a report by design; decide whether that is acceptable (decision needed)
+- [ ] 21.12. List indentation rewritten for mkdocs · Continuation lines are re-indented from four to two spaces; mkdocs expects four and its rendering was not checked
+- [ ] 21.12. Look of ODT and DOCX files not kept by the external library · Styles such as colour, size, font and alignment are lost; the project rule keeps the look in the same model, so a style layer is needed (decision needed)
+- [ ] 21.12. Loro (merge library) later for merges · the merge library stays a later depth step; the history move keeps its current form
+- [ ] 21.12. Markdown format package · The first format package (fs-format-markdown) takes the importer and exporter of the document library as its inner library, runs sealed; the proof that the star model works
+- [ ] 21.12. Mention as a kind of link mark · a mention is a mark kind of the text model whose target is a record address and whose marked range is the alternative text, so the mention never splits while typing
+- [ ] 21.12. Move the document copy into the texts program · the texts program must drop its own copy of the document crate and use the registry version; the alias stays only in the legacy program that goes away
+- [ ] 21.12. No ODT or DOCX reading or writing · The library offers neither reading nor writing for ODT or DOCX; needed to read Word and ODF and to write ODF
+- [ ] 21.12. Own writer widens tables with extra cells · In canonical mode a table row with extra cells widens the table, code spans split and backticks are escaped; no report fires
+- [ ] 21.12. PDF writing beyond the pdfcraft crate · Candidates lopdf, hayro and krilla; PDF/A (the archive form of PDF) is open
+- [ ] 21.12. Rename fs-document to fs-lib-document · Rename document, html and site crates to the lib prefix
+- [ ] 21.12. Smart quotes change German text in the external library · Quote characters in German text change on write
+- [ ] 21.12. Text block kinds belong to the texts cut · block kinds of a document are the texts module's; handled with the texts bundles
+- [ ] 21.12. Text probe (ferrodoc) round trip for the texts cut · probe verdict YES for the structure, NO as carrier of the look; the adapter is not built (started)
+- [ ] 21.12. Unchecked document library areas · Hostile input, huge files, element-level loss in HTML output, library tests and a visual check of written ODT were not done
+- [ ] 21.12. Wiki missing pieces · commands, page-tree row form, search-hit view, backlinks computation, two sources in one window
+- [ ] 21.12. Document library blocker: CI program-code check red · Repo counted as a program by the legacy program-code list (252 files, 26023 lines; red before the 300-line split too); branch mt-1-interfaces (2c8af494) · proposed repo: fs-lib-document
