@@ -28,3 +28,5 @@ Open items for this repo. Done = tick the line in the same commit that does the 
 - [ ] 21.12. Unchecked document library areas · Hostile input, huge files, element-level loss in HTML output, library tests and a visual check of written ODT were not done
 - [ ] 21.12. Wiki missing pieces · commands, page-tree row form, search-hit view, backlinks computation, two sources in one window
 - [ ] 21.12. Document library blocker: CI program-code check red · Repo counted as a program by the legacy program-code list (252 files, 26023 lines; red before the 300-line split too); branch mt-1-interfaces (2c8af494) · proposed repo: fs-lib-document
+- [ ] 21.12. fs-document Windows support · the pass-through pass::fsx::open_plain exists only on Unix, so fs-site refuses to build on Windows; either build a Windows variant (reparse point check, hard link count) or limit the fs-site tests and the Windows job to Unix; a review found that opening must not follow links (race)
+- [ ] 21.12. Round-trip probe for Markdown, HTML and document readers before any reader work · twenty real pages in and out; report what a round trip loses
