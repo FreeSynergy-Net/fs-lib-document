@@ -10,8 +10,8 @@ use crate::tree::{find, render_full};
 use crate::words::SiteWords;
 use crate::write::Writer;
 use crate::write_site::put_page;
-use fs_document_html::escape::text_string;
-use fs_document_html::{render_page, Alternate, Frame, HtmlPage, Navigation};
+use fs_lib_document_html::escape::text_string;
+use fs_lib_document_html::{render_page, Alternate, Frame, HtmlPage, Navigation};
 use std::collections::BTreeSet;
 
 impl Writer<'_> {

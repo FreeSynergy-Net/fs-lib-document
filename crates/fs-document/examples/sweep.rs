@@ -1,7 +1,7 @@
 //! Example: round-trip every .md file below a directory and print identical/unstable counts.
 //!
 //! Pattern: Facade usage — only the crate root API.
-use fs_document::{export_markdown, import_markdown, ExportOptions};
+use fs_lib_document::{export_markdown, import_markdown, ExportOptions};
 fn main() {
     let root = std::env::args().nth(1).unwrap();
     let (mut n, mut ident, mut unstable) = (0, 0, 0);

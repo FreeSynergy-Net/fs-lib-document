@@ -1,5 +1,5 @@
 //! Pass-through: path rules, media rules, byte equality, and the file system cases.
-use fs_document_html::pass::{MediaType, PassError, PassPath, PassSet, Prober};
+use fs_lib_document_html::pass::{MediaType, PassError, PassPath, PassSet, Prober};
 
 const PNG: &[u8] = b"\x89PNG\r\n\x1a\n\0\0\0\rIHDR";
 
@@ -167,7 +167,7 @@ fn content_must_fit_the_extension() {
 
 #[test]
 fn reserved_paths_are_built_in_and_may_have_several_segments() {
-    use fs_document_html::pass::{PassPath, PassSet};
+    use fs_lib_document_html::pass::{PassPath, PassSet};
     let mut set = PassSet::new(&["apps/private"]);
     for p in [
         "site.toml",

@@ -2,13 +2,13 @@
 
 mod mention_fixtures;
 
-use fs_document::{
+use fs_lib_document::{
     extract_mentions, AltText, Block, Inline, InlineProblem, InlineText, LinkStyle, LinkValue,
     Mark, MarkKind, MarkSet, MarkValue, Op, Rank, Text,
 };
 use mention_fixtures::{doc, inline, value};
 
-fn range(t: &InlineText, id: fs_document::MarkId) -> Option<(usize, usize)> {
+fn range(t: &InlineText, id: fs_lib_document::MarkId) -> Option<(usize, usize)> {
     t.marks().get(id).map(|m| (m.start, m.end))
 }
 
@@ -85,7 +85,7 @@ fn at_most_one_main_and_no_overlap() {
         .mention_rows()
         .iter()
         .filter(|r| r.value().rank() == Rank::Main)
-        .map(fs_document::MentionRow::mark)
+        .map(fs_lib_document::MentionRow::mark)
         .collect();
     assert_eq!(mains, [second]);
 }

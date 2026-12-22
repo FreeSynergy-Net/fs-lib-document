@@ -1,7 +1,7 @@
 //! The builder refuses: every rule of the pass-through, the paths and the sites, with counter-probes.
 mod common;
 use common::*;
-use fs_site::{build, FolderSource, SiteError};
+use fs_lib_document_site::{build, FolderSource, SiteError};
 use std::fs;
 
 #[test]
@@ -224,9 +224,9 @@ fn link_escapes_do_not_leave_the_content_tree() {
 
 #[test]
 fn a_declared_checksum_that_does_not_match_is_refused() {
-    use fs_document_html::pass::{PassError, PassPath};
-    use fs_site::{Area, FileEntry, Listing, PageEntry, SiteConfig, SiteSource};
-    struct Lying(SiteConfig, fs_document::Document);
+    use fs_lib_document_html::pass::{PassError, PassPath};
+    use fs_lib_document_site::{Area, FileEntry, Listing, PageEntry, SiteConfig, SiteSource};
+    struct Lying(SiteConfig, fs_lib_document::Document);
     impl SiteSource for Lying {
         fn config(&self) -> &SiteConfig {
             &self.0
@@ -264,7 +264,7 @@ fn a_declared_checksum_that_does_not_match_is_refused() {
     }
     let t = scratch(false);
     let cfg = SiteConfig::parse(&fs::read_to_string(t.path().join("site.toml")).unwrap()).unwrap();
-    let s = Lying(cfg, fs_document::import_markdown("# Hi\n"));
+    let s = Lying(cfg, fs_lib_document::import_markdown("# Hi\n"));
     let e = build(&s, &t.path().join("_o"), &opts())
         .unwrap_err()
         .to_string();

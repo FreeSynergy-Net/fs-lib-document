@@ -6,7 +6,7 @@
 
 use crate::inline;
 use crate::state::{Env, PageState};
-use fs_document::{Align, Block};
+use fs_lib_document::{Align, Block};
 
 fn class(a: Align) -> &'static str {
     match a {

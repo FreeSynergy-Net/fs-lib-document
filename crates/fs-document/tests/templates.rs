@@ -1,6 +1,6 @@
 //! Templates and date formatting.
 
-use fs_document::*;
+use fs_lib_document::*;
 mod common;
 
 #[test]
@@ -21,7 +21,7 @@ fn templates() {
         Err(TemplateError::Missing("missing".into()))
     );
     assert_eq!(
-        fs_document::template::variables("{{b}} {{a}} {{date:%Y}} {{a}}"),
+        fs_lib_document::template::variables("{{b}} {{a}} {{date:%Y}} {{a}}"),
         vec!["a", "b"]
     );
 

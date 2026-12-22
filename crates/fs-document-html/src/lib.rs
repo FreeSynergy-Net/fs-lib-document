@@ -1,6 +1,6 @@
 //! `fs-document-html`: the text model of `fs-document` as HTML (ADR 0030, 0084, 0086).
 //!
-//! Pattern map: see `DESIGN.md`. Entry points: [`HtmlExporter`] (the [`fs_document::Exporter`] for
+//! Pattern map: see `DESIGN.md`. Entry points: [`HtmlExporter`] (the [`fs_lib_document::Exporter`] for
 //! HTML and `render` with page data), [`frame::render_page`] (page frame with a short
 //! navigation) and [`pass`] (user files copied byte for byte, behind path and media checks).
 #![deny(missing_docs)]

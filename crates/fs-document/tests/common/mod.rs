@@ -1,7 +1,7 @@
 //! Shared helpers for the integration tests.
 #![allow(dead_code)]
 
-use fs_document::{Block, Document, Mark};
+use fs_lib_document::{Block, Document, Mark};
 
 /// A one-paragraph document with the given marks.
 pub fn block_with(text: &str, marks: Vec<Mark>) -> (Document, uuid::Uuid) {
@@ -21,24 +21,24 @@ pub fn marks_of(d: &Document) -> Vec<Mark> {
 }
 
 /// Export without any kept source text: the canonical writer alone.
-pub fn canonical(d: &fs_document::Document) -> String {
+pub fn canonical(d: &fs_lib_document::Document) -> String {
     let mut d = d.clone();
     for b in &mut d.blocks {
         b.attrs.source = None;
     }
-    fs_document::export_markdown(&d, fs_document::ExportOptions::default())
+    fs_lib_document::export_markdown(&d, fs_lib_document::ExportOptions::default())
 }
 
 /// Import, then write canonically.
 pub fn canon_rt(src: &str) -> String {
-    canonical(&fs_document::import_markdown(src))
+    canonical(&fs_lib_document::import_markdown(src))
 }
 
 /// Canonical round trip must read back to the same content.
 pub fn assert_stable(src: &str) -> String {
-    let d1 = fs_document::import_markdown(src);
+    let d1 = fs_lib_document::import_markdown(src);
     let out = canonical(&d1);
-    let d2 = fs_document::import_markdown(&out);
+    let d2 = fs_lib_document::import_markdown(&out);
     assert!(
         d1.same_content(&d2),
         "{src:?} -> {out:?}\nfirst:  {:?}\nsecond: {:?}",
@@ -57,7 +57,7 @@ pub fn assert_stable(src: &str) -> String {
 /// The layout hints (blank-line glue, table dashes, rule style, admonition dialect, callout case)
 /// and the `_` vs `*` style of emphasis removed: what a re-read may legitimately write
 /// differently. The kept source is removed too.
-pub fn without_style(d: &fs_document::Document) -> fs_document::Document {
+pub fn without_style(d: &fs_lib_document::Document) -> fs_lib_document::Document {
     let mut d = d.clone();
     for b in &mut d.blocks {
         b.attrs.source = None;
@@ -77,18 +77,18 @@ pub fn without_style(d: &fs_document::Document) -> fs_document::Document {
         for mut m in ms {
             if matches!(
                 m.kind,
-                fs_document::MarkKind::Emphasis | fs_document::MarkKind::Strong
+                fs_lib_document::MarkKind::Emphasis | fs_lib_document::MarkKind::Strong
             ) {
-                m.value = fs_document::MarkValue::None;
+                m.value = fs_lib_document::MarkValue::None;
             }
             v.push(m);
         }
-        b.marks = fs_document::MarkSet::from_vec(v);
+        b.marks = fs_lib_document::MarkSet::from_vec(v);
     }
     d
 }
 
 /// Does the file read back as the model, up to style?
-pub fn reads_back_as(d: &fs_document::Document, file: &str) -> bool {
-    without_style(d).same_content(&without_style(&fs_document::import_markdown(file)))
+pub fn reads_back_as(d: &fs_lib_document::Document, file: &str) -> bool {
+    without_style(d).same_content(&without_style(&fs_lib_document::import_markdown(file)))
 }

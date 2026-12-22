@@ -5,7 +5,7 @@
 //! Without `FS_DOCS_DIR` the test does nothing (never reads the shared tree).
 
 mod common;
-use fs_document::*;
+use fs_lib_document::*;
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
 

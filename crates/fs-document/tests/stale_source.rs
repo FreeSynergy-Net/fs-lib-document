@@ -4,8 +4,8 @@
 
 mod common;
 use common::reads_back_as;
-use fs_document::Inline as _;
-use fs_document::*;
+use fs_lib_document::Inline as _;
+use fs_lib_document::*;
 
 fn export(d: &Document) -> String {
     export_markdown(d, ExportOptions::default())

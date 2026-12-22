@@ -1,0 +1,13 @@
+# generated - do not edit. Written by `fs-release check-pointers --write` from data/rename-stage2-map.toml; removed again when the old name is retired.
+[package]
+name = "fs-document"
+version.workspace = true
+edition = "2021"
+license = "MIT OR Apache-2.0"
+description = "Moved to fs-lib-document. This crate only re-exports it; switch your dependency to fs-lib-document."
+readme = "README.md"
+repository = "https://github.com/FreeSynergy-Net/fs-lib-document"
+publish = ["freesynergy"]
+
+[dependencies]
+fs-lib-document = { path = "../../../crates/fs-document", version = "0.0.2", registry = "freesynergy" }

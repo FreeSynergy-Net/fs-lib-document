@@ -1,6 +1,6 @@
 //! Undo / redo and retention.
 
-use fs_document::*;
+use fs_lib_document::*;
 mod common;
 use common::block_with;
 

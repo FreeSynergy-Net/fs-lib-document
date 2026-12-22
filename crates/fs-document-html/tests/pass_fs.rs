@@ -3,7 +3,7 @@
 //! Runs on Unix and Windows. Unix opens with `O_NOFOLLOW` and inode checks; Windows walks inside a
 //! `cap-std` folder handle and checks reparse points and the link count on the open handle
 //! (`pass::fsx`). Only what is a Unix fact stays Unix only: `symlink`, `mkfifo`.
-use fs_document_html::pass::{copy_file, Limits, PassError, PassPath};
+use fs_lib_document_html::pass::{copy_file, Limits, PassError, PassPath};
 use sha2::{Digest, Sha256};
 use std::fs;
 use std::path::Path;
@@ -14,7 +14,11 @@ fn setup() -> (tempfile::TempDir, tempfile::TempDir) {
     (tempfile::tempdir().unwrap(), tempfile::tempdir().unwrap())
 }
 
-fn copy(root: &Path, dest: &Path, rel: &str) -> Result<fs_document_html::pass::Copied, PassError> {
+fn copy(
+    root: &Path,
+    dest: &Path,
+    rel: &str,
+) -> Result<fs_lib_document_html::pass::Copied, PassError> {
     copy_file(root, &PassPath::parse(rel)?, dest, Limits::default())
 }
 

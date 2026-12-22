@@ -8,7 +8,7 @@ use crate::report::Report;
 use crate::resolve::{LinkResolver, MediaResolver};
 use crate::slug::Ids;
 use crate::words::Words;
-use fs_document::NobodySees;
+use fs_lib_document::NobodySees;
 
 /// The strategies and settings of a render (read only).
 pub struct Env<'a> {

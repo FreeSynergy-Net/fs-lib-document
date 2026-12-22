@@ -6,8 +6,8 @@ use crate::escape;
 use crate::page::{front_matter, TocEntry};
 use crate::render::Renderer;
 use crate::{inline, table, Problem};
-use fs_document::markdown::HARD_BREAK;
-use fs_document::{Block, BlockKind};
+use fs_lib_document::markdown::HARD_BREAK;
+use fs_lib_document::{Block, BlockKind};
 
 impl Renderer<'_, '_> {
     /// Write the text of `b` with its marks.

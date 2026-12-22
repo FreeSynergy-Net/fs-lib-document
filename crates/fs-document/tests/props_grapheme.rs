@@ -1,6 +1,6 @@
 //! Property tests: marks sit on grapheme boundaries; user edits keep clusters whole and undo.
 
-use fs_document::*;
+use fs_lib_document::*;
 use proptest::prelude::*;
 mod common;
 use common::block_with;

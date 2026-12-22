@@ -1,6 +1,6 @@
 //! Host names against the rules of fs-release: A-labels must be real Punycode, the last A-label
 //! has two characters or more, a site name has no bidi or format character.
-use fs_site::{ConfigError, Host, SiteConfig};
+use fs_lib_document_site::{ConfigError, Host, SiteConfig};
 
 // Samples from the Python codec that fs-release uses (`bytes.decode("punycode")`, strict).
 const DECODES: &[&str] = &[

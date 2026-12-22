@@ -1,7 +1,7 @@
 //! Round-trip fixes: runs of delimiters, adjacent lists, empty quotes, wide tables, plain text.
 
 mod common;
-use fs_document::*;
+use fs_lib_document::*;
 
 /// The canonical writer (no kept source text): these tests are about the writer itself.
 fn export(d: &Document) -> String {

@@ -1,7 +1,7 @@
 //! `look.style`, `look.footer`, `[folder_titles]` and `[[menu]]` of `site.toml`.
 mod common;
 use common::{builds, put, refused, scratch};
-use fs_site::{build, FolderSource, SiteConfig};
+use fs_lib_document_site::{build, FolderSource, SiteConfig};
 use std::fs;
 use std::io::Write;
 

@@ -1,6 +1,6 @@
 //! Property tests: marks stay valid and undo is exact under random edits.
 
-use fs_document::*;
+use fs_lib_document::*;
 use proptest::prelude::*;
 mod common;
 use common::block_with;

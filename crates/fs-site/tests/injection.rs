@@ -1,5 +1,5 @@
 //! Counter-probes: injection through names, aliases and path prefixes, and breakout from a prefix.
-use fs_site::{Host, PathPrefix, SiteConfig};
+use fs_lib_document_site::{Host, PathPrefix, SiteConfig};
 
 fn v2(extra_site: &str, names: &str) -> String {
     format!(

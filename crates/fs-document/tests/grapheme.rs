@@ -1,7 +1,7 @@
 //! Grapheme-safe offsets: marks and edits never split a user-perceived character.
 
-use fs_document::Inline as _;
-use fs_document::*;
+use fs_lib_document::Inline as _;
+use fs_lib_document::*;
 mod common;
 use common::block_with;
 

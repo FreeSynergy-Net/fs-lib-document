@@ -1,6 +1,6 @@
 //! Moved, split, merged, removed blocks and rewritten links against kept source texts.
 
-use fs_document::*;
+use fs_lib_document::*;
 
 fn export(d: &Document) -> String {
     export_markdown(d, ExportOptions::default())

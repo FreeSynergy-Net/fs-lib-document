@@ -5,7 +5,7 @@ mod frame_fixture {
     include!("common/frame_fixture.rs");
 }
 use common::page;
-use fs_document_html::render_page;
+use fs_lib_document_html::render_page;
 use std::path::PathBuf;
 
 fn dir() -> PathBuf {

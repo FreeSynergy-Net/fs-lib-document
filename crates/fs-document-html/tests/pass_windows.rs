@@ -2,7 +2,7 @@
 //! the runner with `mklink` (junction `/J`, directory link `/D`, file link): the same system
 //! calls an attacker would use.
 #![cfg(windows)]
-use fs_document_html::pass::{copy_file, Copied, Limits, PassError, PassPath};
+use fs_lib_document_html::pass::{copy_file, Copied, Limits, PassError, PassPath};
 use std::path::Path;
 use std::process::Command;
 

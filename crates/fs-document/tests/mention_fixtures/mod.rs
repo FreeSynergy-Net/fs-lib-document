@@ -1,6 +1,6 @@
 //! The records and texts both mention test files start from.
 
-use fs_document::{Block, Document, Inline, InlineText, Mark, MentionValue, Text};
+use fs_lib_document::{Block, Document, Inline, InlineText, Mark, MentionValue, Text};
 use fs_types::{CheckedName, RecordAddress, ValueKindName};
 
 pub fn value(id: &str) -> MentionValue {
@@ -12,7 +12,7 @@ pub fn value(id: &str) -> MentionValue {
 }
 
 /// `in HH, next door`, with a mention over `HH` (chars 3..5).
-pub fn inline(id: &str) -> (InlineText, fs_document::MarkId) {
+pub fn inline(id: &str) -> (InlineText, fs_lib_document::MarkId) {
     let mut t = InlineText::new(Text::new("in HH, next door")).unwrap();
     let mark = t.add_mark(Mark::mention(3, 5, value(id))).unwrap();
     (t, mark)

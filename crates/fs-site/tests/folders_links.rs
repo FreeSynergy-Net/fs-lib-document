@@ -1,7 +1,7 @@
 //! Overview pages of folders without an index, dead links and anchors, and what `[build]` sets.
 mod common;
 use common::*;
-use fs_site::{build, FolderSource};
+use fs_lib_document_site::{build, FolderSource};
 use std::fs;
 
 fn append(t: &tempfile::TempDir, more: &str) {
@@ -11,7 +11,7 @@ fn append(t: &tempfile::TempDir, more: &str) {
     fs::write(p, s).unwrap();
 }
 
-fn run(t: &tempfile::TempDir) -> (std::path::PathBuf, fs_site::BuildReport) {
+fn run(t: &tempfile::TempDir) -> (std::path::PathBuf, fs_lib_document_site::BuildReport) {
     let out = t.path().join("_o");
     let src = FolderSource::open(t.path()).unwrap();
     let r = build(&src, &out, &opts()).expect("builds");
@@ -172,7 +172,7 @@ fn a_clean_site_says_zero_and_external_links_are_not_judged() {
 fn bad_build_values_are_refused() {
     let t = scratch(false);
     append(&t, "[build]\ndead_links = \"ignore\"\n");
-    assert!(fs_site::FolderSource::open(t.path()).is_err());
+    assert!(fs_lib_document_site::FolderSource::open(t.path()).is_err());
 }
 
 // ---- sitemap ----------------------------------------------------------------------------

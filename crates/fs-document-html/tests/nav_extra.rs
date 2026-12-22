@@ -1,7 +1,7 @@
 //! The links that must be on every page (contents, sitemap) are outside the budget, and a cut
 //! says so.
 
-use fs_document_html::{NavNode, Navigation};
+use fs_lib_document_html::{NavNode, Navigation};
 
 fn node(t: &str, h: &str, children: Vec<NavNode>) -> NavNode {
     NavNode {

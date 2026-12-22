@@ -1,5 +1,5 @@
 //! The `site.toml` written into the output folder (the package root).
-use fs_site::SiteConfig;
+use fs_lib_document_site::SiteConfig;
 
 fn v2(extra_site: &str, names: &str) -> String {
     format!(

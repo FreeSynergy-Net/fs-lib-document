@@ -1,6 +1,6 @@
 //! Link table and rewriting.
 
-use fs_document::*;
+use fs_lib_document::*;
 mod common;
 
 #[test]
@@ -24,5 +24,5 @@ fn link_table_and_rewrite() {
     assert_eq!(moved_path_check(), Some("b/c#h".to_string()));
 }
 fn moved_path_check() -> Option<String> {
-    fs_document::links::moved_path("a/c#h", "a", "b")
+    fs_lib_document::links::moved_path("a/c#h", "a", "b")
 }

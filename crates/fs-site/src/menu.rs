@@ -11,7 +11,7 @@ use crate::report::BuildReport;
 use crate::source::FileEntry;
 use crate::tree::{build as build_tree, TreePage};
 use crate::write::Writer;
-use fs_document_html::{NavNode, Navigation};
+use fs_lib_document_html::{NavNode, Navigation};
 
 /// Check what `site.toml` names against what the site has. Every problem is listed.
 pub(crate) fn check(

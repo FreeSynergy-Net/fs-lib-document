@@ -1,8 +1,8 @@
 //! Blocks, containers and marks of the HTML exporter.
 mod common;
 use common::{html, page};
-use fs_document::{import_markdown, Exporter};
-use fs_document_html::{HtmlExporter, Problem};
+use fs_lib_document::{import_markdown, Exporter};
+use fs_lib_document_html::{HtmlExporter, Problem};
 
 #[test]
 fn paragraph_heading_rule_and_escape() {
@@ -42,7 +42,7 @@ fn code_block_is_only_escaped() {
 
 #[test]
 fn marks_nest_properly_when_they_overlap() {
-    use fs_document::{Block, BlockKind, Mark, MarkKind, MarkValue};
+    use fs_lib_document::{Block, BlockKind, Mark, MarkKind, MarkValue};
     let mut b = Block::new(BlockKind::Paragraph, "abcdef");
     b.marks
         .add(Mark::new(MarkKind::Strong, 0, 4, MarkValue::None))
@@ -120,7 +120,7 @@ fn footnotes_are_numbered_by_first_reference_and_linked_back() {
 
 #[test]
 fn footnote_problems_are_reported() {
-    use fs_document::{Block, Mark, MarkKind, MarkValue};
+    use fs_lib_document::{Block, Mark, MarkKind, MarkValue};
     let mut b = Block::paragraph("a");
     b.marks
         .add(Mark::point(
@@ -174,7 +174,7 @@ fn heading_problems_are_reported() {
 
 #[test]
 fn images_need_alt_text_and_stay_local() {
-    use fs_document::{Block, LinkStyle, LinkValue, Mark, MarkKind, MarkValue};
+    use fs_lib_document::{Block, LinkStyle, LinkValue, Mark, MarkKind, MarkValue};
     let img = |b: &mut Block, a: usize, e: usize, path: &str| {
         let v = MarkValue::Link(LinkValue::new(path, LinkStyle::Inline));
         b.marks.add(Mark::new(MarkKind::Image, a, e, v)).unwrap();
@@ -213,7 +213,7 @@ fn hard_break_and_soft_break() {
 
 #[test]
 fn layer_marks_are_not_exported() {
-    use fs_document::{Block, BlockKind, Mark, MarkKind, MarkValue};
+    use fs_lib_document::{Block, BlockKind, Mark, MarkKind, MarkValue};
     let mut b = Block::new(BlockKind::Paragraph, "keep this");
     b.marks
         .add(Mark::new(

@@ -1,8 +1,8 @@
 //! Example: grapheme-safe marking and editing (ADR 0043 pending improvement).
 //!
 //! Pattern: Factory (Command) — `Document::edit_op` / `Block::add_mark` snap to clusters.
-use fs_document::Inline as _;
-use fs_document::{Block, Document, Mark, MarkKind, MarkValue};
+use fs_lib_document::Inline as _;
+use fs_lib_document::{Block, Document, Mark, MarkKind, MarkValue};
 
 fn main() {
     let mut doc = Document::new();

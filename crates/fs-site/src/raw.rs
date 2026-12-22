@@ -7,7 +7,7 @@
 use crate::config::{BuildRules, CspArea, CspMode, DeadLinks, DnsRecord};
 use crate::error::ConfigError;
 use crate::host::PathPrefix;
-use fs_document_html::Csp;
+use fs_lib_document_html::Csp;
 use serde::Deserialize;
 
 #[derive(Deserialize)]

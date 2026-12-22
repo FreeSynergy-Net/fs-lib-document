@@ -1,7 +1,7 @@
 //! A mention without alternative text on a page: the shared hidden word, no address.
 
-use fs_document::{Block, Document, Inline, Mark, MentionValue};
-use fs_document_html::{HtmlExporter, HtmlExporterBuilder};
+use fs_lib_document::{Block, Document, Inline, Mark, MentionValue};
+use fs_lib_document_html::{HtmlExporter, HtmlExporterBuilder};
 use fs_types::{CheckedName, RecordAddress, ValueKindName};
 
 /// `in  today` with a mention without alternative text.

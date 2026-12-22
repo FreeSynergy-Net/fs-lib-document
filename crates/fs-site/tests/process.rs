@@ -83,7 +83,9 @@ fn a_run_without_a_release_time_uses_the_fixed_default_and_repeats() {
     }
     let (a, b) = (tree(&t.path().join("a")), tree(&t.path().join("b")));
     assert_eq!(a, b);
-    assert!(a.values().all(|v| v.1 == fs_site::DEFAULT_MTIME_SECS));
+    assert!(a
+        .values()
+        .all(|v| v.1 == fs_lib_document_site::DEFAULT_MTIME_SECS));
 }
 
 #[test]

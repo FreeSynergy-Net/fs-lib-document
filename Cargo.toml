@@ -1,11 +1,11 @@
 [workspace]
 resolver = "2"
-members = ["crates/fs-document", "crates/fs-document-html", "crates/fs-site"]
+members = ["crates/fs-document", "crates/fs-document-html", "crates/fs-site", "crates/pointers/*"]
 
 [workspace.package]
 edition = "2021"
 license = "MIT OR Apache-2.0"
-version = "0.0.1"
+version = "0.0.2"
 rust-version = "1.89"
 repository = "https://github.com/FreeSynergy-Net/fs-document"
 homepage = "https://github.com/FreeSynergy-Net/fs-document"

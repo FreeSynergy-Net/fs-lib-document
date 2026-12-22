@@ -10,7 +10,7 @@ use crate::raw::Cleaner;
 use crate::render_parts::capital;
 use crate::state::{Env, PageState};
 use crate::tree::{build, footnote_labels, Node};
-use fs_document::{Block, Container};
+use fs_lib_document::{Block, Container};
 
 pub(crate) struct Renderer<'e, 'n> {
     pub env: &'e Env<'e>,

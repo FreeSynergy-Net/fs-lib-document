@@ -4,7 +4,7 @@
 
 mod common;
 use common::{assert_stable, canon_rt};
-use fs_document::*;
+use fs_lib_document::*;
 
 // ---- blockers ----
 

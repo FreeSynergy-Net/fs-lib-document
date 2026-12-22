@@ -3,7 +3,7 @@
 //! The modification time of the output comes from `SITE_MTIME` (seconds since 1970) or
 //! `--mtime N`, otherwise the fixed `DEFAULT_MTIME_SECS` (2020-01-01 UTC); never the clock. Exit code 0 = built, 1 = refused (the list is on stderr).
 
-use fs_site::{build, build_all, BuildOptions, FolderSource, DEFAULT_MTIME_SECS};
+use fs_lib_document_site::{build, build_all, BuildOptions, FolderSource, DEFAULT_MTIME_SECS};
 use std::path::PathBuf;
 use std::process::ExitCode;
 use std::time::{Duration, UNIX_EPOCH};
