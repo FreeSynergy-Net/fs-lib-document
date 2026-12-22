@@ -7,6 +7,6 @@
 - Review fixes MT-1b B1-B3: `MarkSet::add` returns `Result`, `Block::add_mark` is gone (use `Inline::add_mark`, which returns `Result`); `NobodySees::with(hidden, gone)` takes the shared words as data (a gone word may place the alternative text with `{{alt}}`), `Block::for_nobody` takes it, `HtmlExporterBuilder::mention_words`; `KindSpec::inline` replaces the list of kinds an inline text holds. `serde_json` 1.0.157. Written with AI help (Claude Sonnet 5.5, worker).
 - Review fix MT-1b M1: `NobodySees::default()` has the shipped words (`hidden`/`deleted`, German `verborgen`/`gelöscht`), so a mention without an alternative text is never written as nothing; `with` replaces them and keeps the shipped word for an empty one; an HTML page without `mention_words` uses them in its own language. Written with AI help (Claude Sonnet 5.5, worker).
 
-## 0.0.1 (not tagged)
+## 0.0.1
 
 - First import from the program repository `fs-texts` (branch `unreviewed/text-site2`, head `f28ec144`): the document library (was `fs-texts`), the HTML output (was `fs-text-html`) and the site builder (was `fs-text-site`, binary `fs-site`). Code moved, not rewritten; renamed only.
