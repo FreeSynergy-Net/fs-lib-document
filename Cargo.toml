@@ -1,14 +1,14 @@
 [workspace]
 resolver = "2"
-members = ["crates/fs-document", "crates/fs-document-html", "crates/fs-site", "crates/pointers/*"]
+members = ["crates/fs-document", "crates/fs-document-html", "crates/fs-site"]
 
 [workspace.package]
 edition = "2021"
 license = "MIT OR Apache-2.0"
 version = "0.0.2"
 rust-version = "1.89"
-repository = "https://github.com/FreeSynergy-Net/fs-document"
-homepage = "https://github.com/FreeSynergy-Net/fs-document"
+repository = "https://github.com/FreeSynergy-Net/fs-lib-document"
+homepage = "https://github.com/FreeSynergy-Net/fs-lib-document"
 
 [workspace.dependencies]
 # Record address and value kind names of a mention.
