@@ -1,4 +1,4 @@
-//! `fs-document-html`: the text model of `fs-document` as HTML (ADR 0030, 0084, 0086).
+//! `fs-lib-document-html`: the text model of `fs-lib-document` as HTML (ADR 0030, 0084, 0086).
 //!
 //! Pattern map: see `DESIGN.md`. Entry points: [`HtmlExporter`] (the [`fs_lib_document::Exporter`] for
 //! HTML and `render` with page data), [`frame::render_page`] (page frame with a short

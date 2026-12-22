@@ -1,4 +1,4 @@
-//! `fs-document`: text + layers core of the FreeSynergy wiki (ADR 0033, 0034, 0042).
+//! `fs-lib-document`: text + layers core of the FreeSynergy wiki (ADR 0033, 0034, 0042).
 //!
 //! Pattern map: see `DESIGN.md`. Entry points: [`Document`] (model), [`Op`] / [`History`]
 //! (commands), [`import_markdown`] / [`export_markdown`] (Markdown adapter behind the

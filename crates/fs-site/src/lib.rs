@@ -1,4 +1,4 @@
-//! `fs-site`: a folder of text and user files in, a static website folder out.
+//! `fs-lib-document-site`: a folder of text and user files in, a static website folder out.
 //!
 //! Core 2 of the website export (stage 1). Pattern map: see `DESIGN.md`. Entry points:
 //! [`FolderSource`] (the adapter of the port [`SiteSource`]), [`build`] (one site), [`build_all`]

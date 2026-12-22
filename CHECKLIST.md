@@ -21,7 +21,7 @@ Open items for this repo. Done = tick the line in the same commit that does the 
 - [ ] 21.12. No ODT or DOCX reading or writing · The library offers neither reading nor writing for ODT or DOCX; needed to read Word and ODF and to write ODF
 - [ ] 21.12. Own writer widens tables with extra cells · In canonical mode a table row with extra cells widens the table, code spans split and backticks are escaped; no report fires
 - [ ] 21.12. PDF writing beyond the pdfcraft crate · Candidates lopdf, hayro and krilla; PDF/A (the archive form of PDF) is open
-- [ ] 21.12. Rename fs-document to fs-lib-document · Rename document, html and site crates to the lib prefix
+- [x] 2026-12-23 Rename fs-document to fs-lib-document · Rename document, html and site crates to the lib prefix
 - [ ] 21.12. Smart quotes change German text in the external library · Quote characters in German text change on write
 - [ ] 21.12. Text block kinds belong to the texts cut · block kinds of a document are the texts module's; handled with the texts bundles
 - [ ] 21.12. Text probe (ferrodoc) round trip for the texts cut · probe verdict YES for the structure, NO as carrier of the look; the adapter is not built (started)
