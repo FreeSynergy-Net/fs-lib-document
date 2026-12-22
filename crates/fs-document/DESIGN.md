@@ -1,4 +1,4 @@
-# fs-document — design
+# fs-lib-document — design
 
 Text core of the FreeSynergy wiki: **text + layers** (ADR 0042). Pure Rust library, no GUI,
 no dependency on `fs-objects` (all types are `serde`-serialisable; the program `fs-texts` (other repository) stores them). ADRs: 0033 (one marking mechanism), 0034 (passage / page), 0039 (three editors),
@@ -188,7 +188,7 @@ stay in `pending_sync` until `mark_synced`. `reset` = "reset undo history". All 
 
 ## State
 
-Works and is tested (see `cargo test -p fs-document`: unit tests next to the code, integration tests per feature,
+Works and is tested (see `cargo test -p fs-lib-document`: unit tests next to the code, integration tests per feature,
 property tests (`tests/props_bytes.rs`: tab, `~`, `|`, `\`, `!`, `:`, braces, entities, CRLF, BOM; run with
 `PROPTEST_CASES=200000` for a long soak), byte-level round trips (`tests/verbatim*.rs`), corpus round trip,
 JSON form in `tests/serde_form.rs`):

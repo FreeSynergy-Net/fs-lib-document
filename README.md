@@ -6,7 +6,7 @@ This workspace holds three crates. It is not a program and it holds no data. It 
 
 | Crate | What it is |
 |---|---|
-| `fs-lib-document` (old name `fs-document` is a pointer) | The document model (blocks, marks, links, history) with CommonMark import and export. No other FreeSynergy crate. |
+| `fs-lib-document` (called `fs-lib-document` before; that name is not kept) | The document model (blocks, marks, links, history) with CommonMark import and export. No other FreeSynergy crate. |
 | `fs-lib-document-html` | HTML output of the model, the page frame and the safe pass-through of user files. |
 | `fs-lib-document-site` | A folder of text and your own files in, a static website folder out (binary `fs-site`). |
 

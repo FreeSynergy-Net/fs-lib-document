@@ -1,4 +1,4 @@
-# fs-document
+# fs-lib-document
 
 The document model of FreeSynergy as a plain library: text as a rope with stand-off mark
 layers, blocks, links, undo history, and a CommonMark import and export. No store, no GUI,

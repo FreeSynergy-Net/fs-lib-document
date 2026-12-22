@@ -1,6 +1,6 @@
-# fs-document-html
+# fs-lib-document-html
 
-HTML output for the `fs-document` model: an `Exporter` that writes a document as HTML, the
+HTML output for the `fs-lib-document` model: an `Exporter` that writes a document as HTML, the
 page frame with a short navigation, and a safe pass-through that copies user files byte for
 byte after path and media checks. Built with help from Claude (AI).
 

@@ -1,6 +1,6 @@
 # fs-site - Design
 
-`fs-site` builds a static website from a folder: pages (Markdown) in several languages, media of the pages, and files of the user that are published **byte for byte**. It is core 2 of the website export (stage 1, plan `plan-website-stufe1-2.md` part A); core 1 is [`fs-document-html`](../fs-document-html) (text to HTML, page frame, pass-through checks). The crate has the target name of ADR 0080 (now `fs-document-*` / `fs-site`). It has no GUI, no Blinc, no store, no network, no DNS code, no host name in code (host names appear only in fixtures).
+`fs-site` builds a static website from a folder: pages (Markdown) in several languages, media of the pages, and files of the user that are published **byte for byte**. It is core 2 of the website export (stage 1, plan `plan-website-stufe1-2.md` part A); core 1 is [`fs-lib-document-html`](../fs-document-html) (text to HTML, page frame, pass-through checks). The crate has the target name of ADR 0080 (now `fs-document-*` / `fs-site`). It has no GUI, no Blinc, no store, no network, no DNS code, no host name in code (host names appear only in fixtures).
 
 `fs-site build <source> <output>` builds one site; `fs-site build-all <sites-root> <output-root>` checks **all** `site.toml` files together and builds each into `<output-root>/<site.id>` (the folder name is always the id; the id is unique over the set, like the folder `<webroot>/<id>` of fs-release). The modification time of every output file comes from `SITE_MTIME` (or `--mtime`), never from the clock; without it the program refuses (exit 2).
 

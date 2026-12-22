@@ -1,9 +1,9 @@
-# fs-document-html - Design
+# fs-lib-document-html - Design
 
-`fs-document-html` writes the text model of [`fs-document`](../fs-document) as HTML and builds the page around it. It is the first half of the
+`fs-lib-document-html` writes the text model of [`fs-lib-document`](../fs-document) as HTML and builds the page around it. It is the first half of the
 website export (stage 1, plan `plan-website-stufe1-2.md` part A); the site builder `fs-site` (folder in, output folder out) is the second.
-It depends only on `fs-document` (public types; `fs-document` is not changed), has no GUI, no Blinc and no store, so it builds and tests in a light slot
-(`cargo test -p fs-document-html`). The crate name follows the library name (`fs-document-*`).
+It depends only on `fs-lib-document` (public types; `fs-lib-document` is not changed), has no GUI, no Blinc and no store, so it builds and tests in a light slot
+(`cargo test -p fs-lib-document-html`). The crate name follows the library name (`fs-document-*`).
 
 ## What it does
 

@@ -39,6 +39,6 @@ Menu labels, footer and folder titles are one text for all languages (no per-lan
 
 ## About
 
-Part of the `fs-document` workspace; built with help from Claude (AI). Limits: a site is built from a
+Part of the `fs-lib-document` workspace; built with help from Claude (AI). Limits: a site is built from a
 folder only (no store source yet); byte-exact copying of your own files works on Unix only
 (other systems refuse with a clear error). Licence: MIT OR Apache-2.0.
