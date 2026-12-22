@@ -1,0 +1,33 @@
+# Early signal before the entry in the registry (ADR 0093): the gate is ONE implementation in fs-release
+# (actions/semver-baseline): baseline = the newest version of the package in the registry `freesynergy`, never a git tag.
+# `version` is the NEW version (this head). Runs on every tag, on every unreviewed/* push and by hand.
+# Copied by hand from the semver caller of fs-lib-ballot (no tool step creates it yet: repo-init card at c7).
+name: semver
+on:
+  push:
+    tags: ["v*"]
+    branches: ["unreviewed/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  semver:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: FreeSynergy-Net/fs-tool-release/actions/setup-rust@2a63db92f5f04c45a3e512978aa65ad78ad143f0
+        with:
+          cache-key: semver
+      - name: semver fs-lib-document
+        uses: FreeSynergy-Net/fs-tool-release/actions/semver-baseline@2a63db92f5f04c45a3e512978aa65ad78ad143f0
+        with:
+          package: fs-lib-document
+          version: "0.0.2"
+      - name: pointer probe (T2, every pointer member compiles against the old public API)
+        uses: FreeSynergy-Net/fs-tool-release/actions/pointer-probe@1784dac791d64527ac885ef7167a63de67a3558a
+        with:
+          repo: fs-lib-document
