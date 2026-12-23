@@ -28,3 +28,12 @@ Open items for this repo. Done = tick the line in the same commit that does the 
 - [ ] 21.12. Unchecked document library areas · Hostile input, huge files, element-level loss in HTML output, library tests and a visual check of written ODT were not done
 - [ ] 21.12. Wiki missing pieces · commands, page-tree row form, search-hit view, backlinks computation, two sources in one window
 - [ ] 21.12. Document library blocker: CI program-code check red · Repo counted as a program by the legacy program-code list (252 files, 26023 lines; red before the 300-line split too); branch mt-1-interfaces (2c8af494) · proposed repo: fs-lib-document
+
+## Cards from the old central list (audit 23.12.2026; triage by the owner)
+
+### New programs (composed of modules)
+- [ ] Verify which EN 16931 edition and which UBL and ZUGFeRD versions apply; the e-invoice standard is not documented yet.
+- [ ] Decide: build a Windows variant of the fs-document open path, or honestly limit fs-site builds and tests to Unix.
+
+### Up front (8e, 02.12.)
+- [ ] Fix the blocker in fs-lib-document unreviewed/mt-1-interfaces: the program-code CI job counts the repo as a program and goes red.
