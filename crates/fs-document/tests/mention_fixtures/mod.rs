@@ -1,7 +1,7 @@
 //! The records and texts both mention test files start from.
 
-use fs_lib_document::{Block, Document, Inline, InlineText, Mark, MentionValue, Text};
 use fs_kernel_types::{CheckedName, RecordAddress, ValueKindName};
+use fs_lib_document::{Block, Document, Inline, InlineText, Mark, MentionValue, Text};
 
 pub fn value(id: &str) -> MentionValue {
     let address = RecordAddress::parse(&format!(

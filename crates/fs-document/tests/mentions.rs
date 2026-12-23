@@ -2,12 +2,12 @@
 
 mod mention_fixtures;
 
+use fs_kernel_types::{BasicValue, Language, Line, ValueKindName};
 use fs_lib_document::{
     export_markdown, export_with, extract_links, extract_mentions, import_markdown, Block,
     Document, ExportOptions, Inline, LinkStyle, LinkValue, Mark, MarkKind, MarkValue, MentionNames,
     MentionValue, Named, NobodySees, Told, Word,
 };
-use fs_kernel_types::{BasicValue, Language, Line, ValueKindName};
 use mention_fixtures::{doc, inline};
 
 fn words() -> NobodySees {
