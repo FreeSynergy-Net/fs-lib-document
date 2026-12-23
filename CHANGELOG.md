@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Changed (breaking): the types crate is named by its new name `fs-kernel-types` (0.2.x, from the registry `freesynergy`) instead of the retired `fs-types` 0.1.8, and the public API exposes it (`Named::new` takes and `Named::name` returns the `Text` of `fs-kernel-types`, `MarkKind::mark_name` returns its `MarkName`): a caller that holds the old `fs_types::Text` no longer fits and moves to `fs_kernel_types::Text` in the same wave. The code says `fs_kernel_types::` (AI-assisted by Claude Sonnet 5.5, C12; move 6, the retired-names count of this repo is now 0). All tests of the workspace stay green.
 - Changed (breaking): the minimum Rust version is now 1.95 (the 0.8.6 kernel crates require it; AI-assisted by Claude Sonnet 5.5, C12).
 
 ## 0.0.2

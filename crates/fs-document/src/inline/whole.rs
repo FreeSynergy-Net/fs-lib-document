@@ -1,6 +1,6 @@
 //! The inline text as the value of a whole: it writes and reads itself.
 //!
-//! Pattern: Adapter between the model and [`fs_types::WholeValue`]. Parts: `text` (one leaf), `marks` (a whole each:
+//! Pattern: Adapter between the model and [`fs_kernel_types::WholeValue`]. Parts: `text` (one leaf), `marks` (a whole each:
 //! `kind`, `start`, `end` and the payload of the kind). No mark id, no name, no alternative text outside `text`.
 
 use super::contract::Inline;
@@ -10,7 +10,7 @@ use super::text::InlineText;
 use crate::id::Uuid;
 use crate::mark::{LinkStyle, LinkValue, Mark, MarkValue, Registry};
 use crate::text::Text;
-use fs_types::{
+use fs_kernel_types::{
     CheckedName, PartName, PartValue, Piece, RecordAddress, RelativeTo, ValueKindName, WholeValue,
     Written,
 };

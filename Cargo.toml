@@ -12,4 +12,4 @@ homepage = "https://github.com/FreeSynergy-Net/fs-lib-document"
 
 [workspace.dependencies]
 # Record address and value kind names of a mention.
-fs-types = { version = "0.1.8", registry = "freesynergy", features = ["serde"] }
+fs-kernel-types = { version = "0.2.5", registry = "freesynergy", features = ["serde"] }

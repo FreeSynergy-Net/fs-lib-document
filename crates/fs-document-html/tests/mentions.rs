@@ -2,7 +2,7 @@
 
 use fs_lib_document::{Block, Document, Inline, Mark, MentionValue};
 use fs_lib_document_html::{HtmlExporter, HtmlExporterBuilder};
-use fs_types::{CheckedName, RecordAddress, ValueKindName};
+use fs_kernel_types::{CheckedName, RecordAddress, ValueKindName};
 
 /// `in  today` with a mention without alternative text.
 fn point(id: &str) -> Document {

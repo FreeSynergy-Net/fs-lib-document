@@ -11,7 +11,7 @@ homepage.workspace = true
 
 
 [dependencies]
-fs-types = { workspace = true }
+fs-kernel-types = { workspace = true }
 ropey = "1.6"
 uuid = { version = "1", features = ["v7", "serde"] }
 serde = { version = "1", features = ["derive"] }

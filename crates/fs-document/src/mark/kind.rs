@@ -53,9 +53,9 @@ impl MarkKind {
     /// # Panics
     /// Never: every registered name has the form of a mark name (tested).
     #[must_use]
-    pub fn mark_name(self) -> fs_types::MarkName {
-        use fs_types::CheckedName;
-        fs_types::MarkName::parse(self.spec().name).expect("a registered mark name")
+    pub fn mark_name(self) -> fs_kernel_types::MarkName {
+        use fs_kernel_types::CheckedName;
+        fs_kernel_types::MarkName::parse(self.spec().name).expect("a registered mark name")
     }
     /// A unit (chip): it is edited and removed only as a whole, never split, shrunk or typed into.
     #[must_use]

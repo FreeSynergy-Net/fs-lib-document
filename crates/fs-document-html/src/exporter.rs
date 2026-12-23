@@ -10,7 +10,7 @@ use crate::resolve::{AsWritten, LinkResolver, LocalMedia, MediaResolver};
 use crate::state::Env;
 use crate::words::Words;
 use fs_lib_document::{Block, Document, Exporter, NobodySees};
-use fs_types::{BasicValue, Language, LanguageChain};
+use fs_kernel_types::{BasicValue, Language, LanguageChain};
 
 /// Writes HTML. `Default` is the standard: links as written, relative media only, the raw HTML
 /// allow-list, English words.
