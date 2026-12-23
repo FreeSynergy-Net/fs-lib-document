@@ -1,8 +1,10 @@
 # Changelog
 
-## 0.0.2
+## Unreleased
 
-- Changed (breaking): the minimum Rust version is now 1.95 (the 0.8.6 kernel crates require it; AI-assisted by Claude Sonnet 5.5, C12). Held for the next bundle, not pushed alone.
+- Changed (breaking): the minimum Rust version is now 1.95 (the 0.8.6 kernel crates require it; AI-assisted by Claude Sonnet 5.5, C12).
+
+## 0.0.2
 
 - Renamed (name wave, stage 2): `fs-document` is now `fs-lib-document`. The version line continues (0.0.1 -> 0.0.2); the old name ENDS at its last release (tag v0.0.1, published as `fs-document`); it is not kept: no pointer crate (the user's decision of 23.12.2026: no shims); consumers switch to `fs-lib-document` in this wave. No code change. Written with AI help (Claude Sonnet 5.5, worker).
 - Cut mentions in text, MT-1b (trait review MT-0 applied): the mark kind `Mention` with `MentionValue` (the marked range is the author's alternative text; no name stored), `Inline` (sealed; `Block` and `InlineText` are one) with `replace`, `set_alt`, `remove_mention`, `make_main`, `mention_rows`, `drawn`; a mention is one unit (never typed into, split or shrunk). `InlineText::to_whole`/`from_whole`; `MentionNames`/`NobodySees`; `export_with`; `extract_mentions` (never `LinkRow`s). Every Markdown and HTML export writes mentions as drawn text and drops links to a `freesynergy:` address. BREAKING before the first tag: `MarkKind` and `MarkValue` are `non_exhaustive`, `MdSyntax::Drawn`, `ApplyError::MarkRefused`. New dependency `fs-types` (pinned to an unreviewed revision: move to the tag before landing). Written with AI help (Claude Sonnet 5.5, worker).
