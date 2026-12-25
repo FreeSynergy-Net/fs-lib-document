@@ -3,8 +3,8 @@
 mod scheme_hosts;
 
 use fs_lib_document::{
-    export_with_handlers, import_with_handlers, Display, Document, EmbedGuard, EmbedRefusal,
-    FsCall, MarkKind, MAX_EMBED_DEPTH,
+    export_with_handlers, import_with_handlers, DepthAboveCeiling, Display, Document, EmbedGuard,
+    EmbedRefusal, FsCall, MarkKind, MAX_EMBED_DEPTH,
 };
 use scheme_hosts::{doc_with, places, Places, Reader};
 
@@ -109,7 +109,7 @@ fn a_second_handler_for_one_key_is_refused_and_a_name_given_twice_is_no_call() {
 
 #[test]
 fn the_embed_guard_refuses_a_cycle_and_too_deep_a_nesting() {
-    let mut g = EmbedGuard::new(2);
+    let mut g = EmbedGuard::new(2).unwrap();
     assert_eq!(g.enter("a"), Ok(()));
     assert_eq!(g.enter("a"), Err(EmbedRefusal::Cycle));
     assert_eq!(g.enter("b"), Ok(()));
@@ -119,12 +119,23 @@ fn the_embed_guard_refuses_a_cycle_and_too_deep_a_nesting() {
 }
 
 #[test]
-fn the_registry_answers_which_keys_exist_and_a_depth_above_the_ceiling_is_cut() {
+fn the_registry_answers_which_keys_exist_and_a_depth_above_the_ceiling_is_refused() {
     let h = places(false);
     assert!(h.is_registered("place.get"));
     assert!(!h.is_registered("place.set") && !h.is_registered("picture.get"));
     assert_eq!(h.keys().collect::<Vec<_>>(), ["place.get"]);
-    let mut g = EmbedGuard::new(usize::MAX);
+    assert_eq!(
+        EmbedGuard::new(usize::MAX).map(|_| ()),
+        Err(DepthAboveCeiling { asked: usize::MAX })
+    );
+    assert_eq!(
+        EmbedGuard::new(MAX_EMBED_DEPTH + 1).map(|_| ()),
+        Err(DepthAboveCeiling {
+            asked: MAX_EMBED_DEPTH + 1
+        })
+    );
+    let mut g = EmbedGuard::new(MAX_EMBED_DEPTH).unwrap();
+    assert_eq!(g.max_depth(), MAX_EMBED_DEPTH);
     for i in 0..MAX_EMBED_DEPTH {
         assert_eq!(g.enter(&format!("t{i}")), Ok(()));
     }

@@ -12,8 +12,15 @@ pub enum EmbedRefusal {
     Cycle,
 }
 
-/// The deepest nesting any host may ask for: a larger budget is cut to this.
+/// The deepest nesting any host may ask for: a larger budget is refused, never cut.
 pub const MAX_EMBED_DEPTH: usize = 8;
+
+/// A host asked for a nesting budget above [`MAX_EMBED_DEPTH`].
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct DepthAboveCeiling {
+    /// What the host asked for.
+    pub asked: usize,
+}
 
 /// The targets being drawn, outermost first.
 #[derive(Clone, Debug)]
@@ -23,13 +30,25 @@ pub struct EmbedGuard {
 }
 
 impl EmbedGuard {
-    /// A guard that follows at most `max_depth` nested embeds, never more than [`MAX_EMBED_DEPTH`].
-    #[must_use]
-    pub fn new(max_depth: usize) -> Self {
-        Self {
-            max_depth: max_depth.min(MAX_EMBED_DEPTH),
-            path: Vec::new(),
+    /// A guard that follows at most `max_depth` nested embeds.
+    ///
+    /// # Errors
+    /// [`DepthAboveCeiling`] when `max_depth` is above [`MAX_EMBED_DEPTH`]: the budget is never cut silently, so the host learns
+    /// that it asked for more than a reader will ever follow.
+    pub fn new(max_depth: usize) -> Result<Self, DepthAboveCeiling> {
+        if max_depth > MAX_EMBED_DEPTH {
+            return Err(DepthAboveCeiling { asked: max_depth });
         }
+        Ok(Self {
+            max_depth,
+            path: Vec::new(),
+        })
+    }
+
+    /// How many nested embeds this guard follows.
+    #[must_use]
+    pub fn max_depth(&self) -> usize {
+        self.max_depth
     }
 
     /// Start drawing the target `id`.
