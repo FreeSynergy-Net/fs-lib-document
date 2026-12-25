@@ -38,6 +38,14 @@ pub enum PutBackError {
     /// An op did not fit the document; the earlier ops were undone.
     #[error(transparent)]
     Apply(#[from] ApplyError),
+    /// An op did not fit AND an undo failed too: the home block may be half changed and must be read again before any new edit.
+    #[error("an op failed ({first}) and the undo failed too ({undo}): the home block may be half changed")]
+    UndoFailed {
+        /// The op that failed.
+        first: ApplyError,
+        /// The first undo that failed.
+        undo: ApplyError,
+    },
 }
 
 /// Put the changed copy back into `doc` (the same document it was lifted from).
@@ -63,11 +71,13 @@ pub fn put_back(
     for op in &ops {
         match doc.apply(op) {
             Ok(inverse) => undo.push(inverse),
-            Err(e) => {
+            Err(first) => {
                 for inverse in undo.iter().rev() {
-                    let _ = doc.apply(inverse);
+                    if let Err(undo) = doc.apply(inverse) {
+                        return Err(PutBackError::UndoFailed { first, undo });
+                    }
                 }
-                return Err(e.into());
+                return Err(first.into());
             }
         }
     }

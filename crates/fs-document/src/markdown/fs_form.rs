@@ -17,6 +17,8 @@ const MAX_TARGET: usize = 2048;
 pub struct FsCall {
     /// The dotted command key, e.g. `place.get`.
     pub key: String,
+    /// The major version the text was written for (`key@2`), if said.
+    pub major: Option<u32>,
     /// The named parameters in the order written.
     pub params: Vec<(String, String)>,
 }
@@ -70,6 +72,9 @@ impl FsCall {
     pub fn write(&self) -> Option<String> {
         key_ok(&self.key).then(|| {
             let mut out = format!("{FS_SCHEME}:{}", self.key);
+            if let Some(major) = self.major {
+                let _ = write!(out, "@{major}");
+            }
             for (i, (name, value)) in self.params.iter().enumerate() {
                 out.push(if i == 0 { '?' } else { '&' });
                 let _ = write!(out, "{}={}", encode(name), encode(value));
@@ -88,9 +93,13 @@ impl FsCall {
         if !scheme.eq_ignore_ascii_case(FS_SCHEME) {
             return None;
         }
-        let (key, query) = match rest.split_once('?') {
+        let (word, query) = match rest.split_once('?') {
             Some((k, q)) => (k, Some(q)),
             None => (rest, None),
+        };
+        let (key, major) = match word.split_once('@') {
+            Some((k, m)) => (k, Some(m.parse::<u32>().ok()?)),
+            None => (word, None),
         };
         if !key_ok(key) {
             return None;
@@ -98,10 +107,15 @@ impl FsCall {
         let mut params = Vec::new();
         for pair in query.into_iter().flat_map(|q| q.split('&')) {
             let (name, value) = pair.split_once('=')?;
-            params.push((decode(name)?, decode(value)?));
+            let name = decode(name)?;
+            if params.iter().any(|(n, _)| *n == name) {
+                return None; // a name given twice is no call
+            }
+            params.push((name, decode(value)?));
         }
         Some(Self {
             key: key.to_owned(),
+            major,
             params,
         })
     }

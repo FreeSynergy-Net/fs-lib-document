@@ -18,6 +18,18 @@ pub enum Rank {
     Main,
 }
 
+/// Pattern: Value Object - how a mention is shown: a small chip inside the text, or the target itself in place (an embed). A closed
+/// set. Where the embed sits (alone in a paragraph = a block, inside text = inline at a capped size) follows from its position and is
+/// stored nowhere.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum Display {
+    /// The label as a chip.
+    #[default]
+    Chip,
+    /// The target shown in place (read only; only for a word its handler declares embeddable).
+    Embed,
+}
+
 /// Pattern: Value Object - what a mention points to. It holds no name and no alternative text (that is the range).
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(try_from = "MentionRaw", into = "MentionRaw")]
@@ -26,17 +38,21 @@ pub struct MentionValue {
     kind: ValueKindName,
     role: Option<RelativeTo>,
     pinned: Option<u64>,
+    display: Display,
     rank: Rank,
 }
 
 /// The written form (in memory and clipboard only): every read runs the checks of the value.
 #[derive(Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 struct MentionRaw {
     address: RecordAddress,
     kind: String,
     role: Option<String>,
     #[serde(default)]
     pinned: Option<u64>,
+    #[serde(default)]
+    embed: bool,
     main: bool,
 }
 
@@ -47,7 +63,15 @@ impl TryFrom<MentionRaw> for MentionValue {
         let rank = if raw.main { Rank::Main } else { Rank::Plain };
         Self::new(raw.address, ValueKindName::parse(&raw.kind)?)?
             .with_role(raw.role.as_deref().map(RelativeTo::from_text))
-            .map(|v| v.with_rank(rank).with_pinned(raw.pinned))
+            .map(|v| {
+                v.with_rank(rank)
+                    .with_pinned(raw.pinned)
+                    .with_display(if raw.embed {
+                        Display::Embed
+                    } else {
+                        Display::Chip
+                    })
+            })
     }
 }
 
@@ -58,6 +82,7 @@ impl From<MentionValue> for MentionRaw {
             kind: value.kind.as_str().to_owned(),
             role: value.role.map(|r| r.as_str().to_owned()),
             pinned: value.pinned,
+            embed: value.display == Display::Embed,
             main: value.rank == Rank::Main,
         }
     }
@@ -77,6 +102,7 @@ impl MentionValue {
             kind,
             role: None,
             pinned: None,
+            display: Display::Chip,
             rank: Rank::Plain,
         })
     }
@@ -97,6 +123,12 @@ impl MentionValue {
     #[must_use]
     pub fn with_pinned(self, pinned: Option<u64>) -> Self {
         Self { pinned, ..self }
+    }
+
+    /// Shown as a chip or as an embed.
+    #[must_use]
+    pub fn with_display(self, display: Display) -> Self {
+        Self { display, ..self }
     }
 
     /// With this rank.
@@ -127,6 +159,12 @@ impl MentionValue {
     #[must_use]
     pub fn pinned(&self) -> Option<u64> {
         self.pinned
+    }
+
+    /// Chip or embed.
+    #[must_use]
+    pub fn display(&self) -> Display {
+        self.display
     }
 
     /// Main or not.

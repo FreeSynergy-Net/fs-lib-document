@@ -16,7 +16,7 @@ mod words;
 
 pub use alt::AltText;
 pub use contract::{Inline, MarkId};
-pub use mention::{MentionRow, MentionValue, Rank};
+pub use mention::{Display, MentionRow, MentionValue, Rank};
 pub use names::{DrawnText, MentionNames, Named, NobodySees, Told, Word};
 pub use problem::{InlineProblem, NoSuchMention};
 pub use text::InlineText;

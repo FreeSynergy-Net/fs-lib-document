@@ -4,7 +4,7 @@
 //! `kind`, `start`, `end` and the payload of the kind). No mark id, no name, no alternative text outside `text`.
 
 use super::contract::Inline;
-use super::mention::{MentionValue, Rank};
+use super::mention::{Display, MentionValue, Rank};
 use super::problem::InlineProblem;
 use super::text::InlineText;
 use super::value_mark::{ValueMark, ValueType};
@@ -44,6 +44,11 @@ fn write_mark(m: &Mark) -> Option<WholeValue> {
             parts.push(leaf("type", v.kind().as_str()));
             parts.push(v.role().and_then(|r| leaf("role", r.as_str())));
             parts.push(v.pinned().and_then(|n| leaf("pinned", &n.to_string())));
+            parts.push(
+                (v.display() == Display::Embed)
+                    .then(|| leaf("display", "embed"))
+                    .flatten(),
+            );
             parts.push(
                 (v.rank() == Rank::Main)
                     .then(|| leaf("rank", "main"))
@@ -109,9 +114,14 @@ fn read_mention(r: &mut Reading<'_>) -> Result<MentionValue, InlineProblem> {
         None => None,
         Some(n) => Some(n.parse::<u64>().map_err(|_| InlineProblem::Shape)?),
     };
+    let display = match r.optional("display")? {
+        None => Display::Chip,
+        Some("embed") => Display::Embed,
+        Some(_) => return Err(InlineProblem::Shape),
+    };
     MentionValue::new(address, kind)
         .and_then(|v| v.with_role(role))
-        .map(|v| v.with_rank(rank).with_pinned(pinned))
+        .map(|v| v.with_rank(rank).with_pinned(pinned).with_display(display))
         .map_err(bad)
 }
 

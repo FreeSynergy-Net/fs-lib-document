@@ -4,7 +4,7 @@
 mod mention_fixtures;
 
 use fs_kernel_types::RelativeTo;
-use fs_lib_document::{Inline, InlineText, Mark, MentionValue, Text};
+use fs_lib_document::{Display, Inline, InlineText, Mark, MentionValue, Text};
 use mention_fixtures::value;
 
 fn role(word: &str) -> RelativeTo {
@@ -37,13 +37,22 @@ fn a_value_without_a_role_or_a_pin_reads_as_before() {
 }
 
 #[test]
-fn the_old_name_is_no_longer_read_by_the_in_memory_form() {
+fn the_old_name_is_refused_by_the_in_memory_form_and_an_unknown_key_is_never_dropped_silently() {
     let v = value("shown").with_role(Some(role("start"))).unwrap();
-    let old = serde_json::to_string(&v)
-        .unwrap()
-        .replace("\"role\"", "\"relative_to\"");
-    // the in-memory and clipboard form never held the old name as stored data: it is read as no role
-    let read: MentionValue = serde_json::from_str(&old).unwrap();
-    assert_eq!(read.role(), None);
-    assert!(!serde_json::to_string(&v).unwrap().contains("relative_to"));
+    let json = serde_json::to_string(&v).unwrap();
+    assert!(!json.contains("relative_to"));
+    // the in-memory and clipboard form never held the old name as stored data; an unknown key is a read error, not a silent loss
+    let old = json.replace("\"role\"", "\"relative_to\"");
+    assert!(serde_json::from_str::<MentionValue>(&old).is_err());
+    let extra = json.replacen('{', "{\"surprise\":1,", 1);
+    assert!(serde_json::from_str::<MentionValue>(&extra).is_err());
+}
+
+#[test]
+fn a_mention_shown_as_an_embed_stores_and_reads_back() {
+    let v = value("shown").with_display(Display::Embed);
+    assert_eq!(v.display(), Display::Embed);
+    assert_eq!(value("shown").display(), Display::Chip);
+    let json = serde_json::to_string(&v).unwrap();
+    assert_eq!(serde_json::from_str::<MentionValue>(&json).unwrap(), v);
 }

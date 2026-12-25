@@ -4,19 +4,23 @@
 //! traits; `import` and `export` hold the (pulldown-cmark based) machinery.
 
 mod adapter;
+mod embed;
 mod export;
 mod fs_form;
+mod handler;
 mod import;
 mod schemes;
 mod syntax;
 
 pub use adapter::{MarkdownExporter, MarkdownImporter};
+pub use embed::{EmbedGuard, EmbedRefusal};
 pub use export::{
     export_blocks, export_blocks_report, export_markdown, export_markdown_report, export_with,
     ExportOptions, ExportReport, Inexact,
 };
 pub use fs_form::{FsCall, FS_SCHEME};
+pub use handler::{Handler, Handlers, ReadMention};
 pub(crate) use import::import_plain;
 pub use import::{convert_admonitions, import_markdown, HARD_BREAK};
-pub use schemes::{export_with_schemes, import_with_schemes, NoSchemes, SchemeTable};
+pub use schemes::{export_with_handlers, import_with_handlers, ImportReport};
 pub use syntax::{md_syntax, MarkWriter, MdSyntax};

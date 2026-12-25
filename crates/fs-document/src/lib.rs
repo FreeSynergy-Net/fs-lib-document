@@ -39,8 +39,9 @@ pub use external::{
 pub use format::{Exporter, Importer};
 pub use history::{History, Retention, Step};
 pub use inline::{
-    AltText, DrawnText, Inline, InlineProblem, InlineText, MarkId, MentionNames, MentionRow,
-    MentionValue, Named, NoSuchMention, NobodySees, Rank, Told, ValueMark, ValueType, Word,
+    AltText, Display, DrawnText, Inline, InlineProblem, InlineText, MarkId, MentionNames,
+    MentionRow, MentionValue, Named, NoSuchMention, NobodySees, Rank, Told, ValueMark, ValueType,
+    Word,
 };
 pub use lift::{
     lift, put_back, Applied, BlockFingerprint, CanonicalJson, Fingerprint, Identity, Lens,
@@ -55,9 +56,10 @@ pub use mark::{
     Overlap, Registry, REGISTRY,
 };
 pub use markdown::{
-    export_markdown, export_markdown_report, export_with, export_with_schemes, import_markdown,
-    import_with_schemes, ExportOptions, ExportReport, FsCall, Inexact, MarkWriter,
-    MarkdownExporter, MarkdownImporter, MdSyntax, NoSchemes, SchemeTable, FS_SCHEME,
+    export_markdown, export_markdown_report, export_with, export_with_handlers, import_markdown,
+    import_with_handlers, EmbedGuard, EmbedRefusal, ExportOptions, ExportReport, FsCall, Handler,
+    Handlers, ImportReport, Inexact, MarkWriter, MarkdownExporter, MarkdownImporter, MdSyntax,
+    ReadMention, FS_SCHEME,
 };
 pub use ops::{ApplyError, Command, Op};
 pub use template::{instantiate, instantiate_str, DateTime, TemplateError, Values};
