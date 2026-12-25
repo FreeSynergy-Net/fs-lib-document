@@ -56,6 +56,13 @@ fn decode(text: &str) -> Option<String> {
     String::from_utf8(out).ok()
 }
 
+/// A major is digits only, from 1, with no sign and no leading zero.
+fn major_of(text: &str) -> Option<u32> {
+    (text.bytes().all(|b| b.is_ascii_digit()) && !text.starts_with('0'))
+        .then(|| text.parse().ok())
+        .flatten()
+}
+
 fn key_ok(key: &str) -> bool {
     !key.is_empty()
         && key.split('.').all(|part| {
@@ -98,7 +105,7 @@ impl FsCall {
             None => (rest, None),
         };
         let (key, major) = match word.split_once('@') {
-            Some((k, m)) => (k, Some(m.parse::<u32>().ok()?)),
+            Some((k, m)) => (k, Some(major_of(m)?)),
             None => (word, None),
         };
         if !key_ok(key) {

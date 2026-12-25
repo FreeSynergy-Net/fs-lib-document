@@ -12,6 +12,9 @@ pub enum EmbedRefusal {
     Cycle,
 }
 
+/// The deepest nesting any host may ask for: a larger budget is cut to this.
+pub const MAX_EMBED_DEPTH: usize = 8;
+
 /// The targets being drawn, outermost first.
 #[derive(Clone, Debug)]
 pub struct EmbedGuard {
@@ -20,11 +23,11 @@ pub struct EmbedGuard {
 }
 
 impl EmbedGuard {
-    /// A guard that follows at most `max_depth` nested embeds.
+    /// A guard that follows at most `max_depth` nested embeds, never more than [`MAX_EMBED_DEPTH`].
     #[must_use]
     pub fn new(max_depth: usize) -> Self {
         Self {
-            max_depth,
+            max_depth: max_depth.min(MAX_EMBED_DEPTH),
             path: Vec::new(),
         }
     }

@@ -4,7 +4,7 @@ mod scheme_hosts;
 
 use fs_lib_document::{
     export_with_handlers, import_with_handlers, Display, Document, EmbedGuard, EmbedRefusal,
-    FsCall, MarkKind,
+    FsCall, MarkKind, MAX_EMBED_DEPTH,
 };
 use scheme_hosts::{doc_with, places, Places, Reader};
 
@@ -116,4 +116,70 @@ fn the_embed_guard_refuses_a_cycle_and_too_deep_a_nesting() {
     assert_eq!(g.enter("c"), Err(EmbedRefusal::TooDeep));
     g.leave();
     assert_eq!(g.enter("c"), Ok(()));
+}
+
+#[test]
+fn the_registry_answers_which_keys_exist_and_a_depth_above_the_ceiling_is_cut() {
+    let h = places(false);
+    assert!(h.is_registered("place.get"));
+    assert!(!h.is_registered("place.set") && !h.is_registered("picture.get"));
+    assert_eq!(h.keys().collect::<Vec<_>>(), ["place.get"]);
+    let mut g = EmbedGuard::new(usize::MAX);
+    for i in 0..MAX_EMBED_DEPTH {
+        assert_eq!(g.enter(&format!("t{i}")), Ok(()));
+    }
+    assert_eq!(g.enter("last"), Err(EmbedRefusal::TooDeep));
+}
+
+#[test]
+fn a_major_is_digits_only_without_a_leading_zero() {
+    for bad in [
+        "fs:place.get@+2",
+        "fs:place.get@02",
+        "fs:place.get@0",
+        "fs:place.get@-1",
+        "fs:place.get@",
+    ] {
+        assert_eq!(FsCall::read(bad), None, "{bad}");
+    }
+    assert_eq!(
+        FsCall::read("fs:place.get@12").and_then(|c| c.major),
+        Some(12)
+    );
+}
+
+#[test]
+fn two_handlers_that_both_claim_a_mention_never_settle_it_by_registration_order() {
+    use fs_lib_document::{Handler, Handlers, MentionValue};
+    struct Other;
+    impl Handler for Other {
+        fn key(&self) -> &'static str {
+            "other.get"
+        }
+        fn major(&self) -> u32 {
+            1
+        }
+        fn embeddable(&self) -> bool {
+            false
+        }
+        fn read_only(&self) -> bool {
+            true
+        }
+        fn handles(&self, _: &MentionValue) -> bool {
+            true
+        }
+        fn write(&self, _: &MentionValue) -> Option<Vec<(String, String)>> {
+            Some(Vec::new())
+        }
+        fn read(&self, _: &FsCall) -> Option<MentionValue> {
+            None
+        }
+    }
+    let doc = doc_with("shown", None, "Hamburg");
+    let mut both = Handlers::new();
+    assert!(both.register(Box::new(Places { embeddable: false })));
+    assert!(both.register(Box::new(Other)));
+    // the overlap: no id leaves, the label is written as visible text
+    let text = export_with_handlers(&doc, &Reader, &both);
+    assert!(!text.contains("fs:"), "{text}");
 }

@@ -56,9 +56,23 @@ impl Handlers {
         self.list.iter().find(|h| h.key() == key).map(|h| &**h)
     }
 
-    /// The handler that writes `value`.
+    /// The handler that writes `value`: `None` when no handler or MORE THAN ONE handler claims it (an overlap is never settled by the
+    /// order of registration; the mention is then written as visible text only).
     #[must_use]
     pub fn for_mention(&self, value: &MentionValue) -> Option<&dyn Handler> {
-        self.list.iter().find(|h| h.handles(value)).map(|h| &**h)
+        let mut found = self.list.iter().filter(|h| h.handles(value));
+        let first = found.next()?;
+        found.next().is_none().then_some(&**first)
+    }
+
+    /// Is a handler registered for `key`? (The one registry of the `fs:` words: a word nobody owns is an error for the descriptions.)
+    #[must_use]
+    pub fn is_registered(&self, key: &str) -> bool {
+        self.by_key(key).is_some()
+    }
+
+    /// The registered keys, in the order of registration.
+    pub fn keys(&self) -> impl Iterator<Item = &str> {
+        self.list.iter().map(|h| h.key())
     }
 }

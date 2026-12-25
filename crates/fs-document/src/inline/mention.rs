@@ -26,7 +26,8 @@ pub enum Display {
     /// The label as a chip.
     #[default]
     Chip,
-    /// The target shown in place (read only; only for a word its handler declares embeddable).
+    /// The target shown in place (read only; only for a word its handler declares embeddable). The stored value keeps `Embed` even when
+    /// the word later stops being embeddable or read only: the host that draws re-checks both at draw time and falls back to a chip.
     Embed,
 }
 

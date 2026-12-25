@@ -13,7 +13,7 @@ mod schemes;
 mod syntax;
 
 pub use adapter::{MarkdownExporter, MarkdownImporter};
-pub use embed::{EmbedGuard, EmbedRefusal};
+pub use embed::{EmbedGuard, EmbedRefusal, MAX_EMBED_DEPTH};
 pub use export::{
     export_blocks, export_blocks_report, export_markdown, export_markdown_report, export_with,
     ExportOptions, ExportReport, Inexact,
