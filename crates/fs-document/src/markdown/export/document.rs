@@ -28,7 +28,7 @@ pub fn export_with(doc: &Document, names: &dyn MentionNames) -> String {
 }
 
 /// The blocks as they leave the model: mentions drawn, links to a record address taken off their text.
-fn for_export(blocks: &[Block], names: &dyn MentionNames) -> Vec<Block> {
+pub(crate) fn for_export(blocks: &[Block], names: &dyn MentionNames) -> Vec<Block> {
     let mut out = blocks.to_vec();
     for b in &mut out {
         draw(&mut b.text, &mut b.marks, names);
@@ -86,7 +86,7 @@ pub fn export_blocks_report(blocks: &[Block], opts: ExportOptions) -> (String, E
 }
 
 /// Write blocks that hold no mention any more.
-fn export_drawn(blocks: &[Block], opts: ExportOptions) -> (String, ExportReport) {
+pub(crate) fn export_drawn(blocks: &[Block], opts: ExportOptions) -> (String, ExportReport) {
     if blocks.is_empty() {
         return (String::new(), ExportReport::default());
     }

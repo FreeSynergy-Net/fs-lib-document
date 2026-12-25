@@ -55,8 +55,9 @@ pub use mark::{
     Overlap, Registry, REGISTRY,
 };
 pub use markdown::{
-    export_markdown, export_markdown_report, export_with, import_markdown, ExportOptions,
-    ExportReport, Inexact, MarkWriter, MarkdownExporter, MarkdownImporter, MdSyntax,
+    export_markdown, export_markdown_report, export_with, export_with_schemes, import_markdown,
+    import_with_schemes, ExportOptions, ExportReport, FsCall, Inexact, MarkWriter,
+    MarkdownExporter, MarkdownImporter, MdSyntax, NoSchemes, SchemeTable, FS_SCHEME,
 };
 pub use ops::{ApplyError, Command, Op};
 pub use template::{instantiate, instantiate_str, DateTime, TemplateError, Values};

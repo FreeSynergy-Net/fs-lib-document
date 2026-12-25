@@ -9,7 +9,7 @@
 mod callout;
 mod code;
 mod container;
-mod document;
+pub(crate) mod document;
 mod inline;
 mod keep;
 mod layout;
