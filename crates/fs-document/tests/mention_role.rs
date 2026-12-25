@@ -37,16 +37,13 @@ fn a_value_without_a_role_or_a_pin_reads_as_before() {
 }
 
 #[test]
-fn an_old_stored_value_with_relative_to_reads_as_the_role() {
+fn the_old_name_is_no_longer_read_by_the_in_memory_form() {
     let v = value("shown").with_role(Some(role("start"))).unwrap();
     let old = serde_json::to_string(&v)
         .unwrap()
         .replace("\"role\"", "\"relative_to\"");
-    assert!(old.contains("relative_to"));
+    // the in-memory and clipboard form never held the old name as stored data: it is read as no role
     let read: MentionValue = serde_json::from_str(&old).unwrap();
-    assert_eq!(read.role().map(RelativeTo::as_str), Some("start"));
-    // and it is written under the new name only
-    assert!(!serde_json::to_string(&read)
-        .unwrap()
-        .contains("relative_to"));
+    assert_eq!(read.role(), None);
+    assert!(!serde_json::to_string(&v).unwrap().contains("relative_to"));
 }

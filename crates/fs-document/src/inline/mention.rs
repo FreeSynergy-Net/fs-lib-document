@@ -34,8 +34,6 @@ pub struct MentionValue {
 struct MentionRaw {
     address: RecordAddress,
     kind: String,
-    /// The role word; a stored value of the old name `relative_to` is read as the role (one data read, no API under the old name).
-    #[serde(alias = "relative_to")]
     role: Option<String>,
     #[serde(default)]
     pinned: Option<u64>,
