@@ -4,7 +4,7 @@
 //! (`LinkValue::split_fragment`, `is_internal`).
 
 use crate::id::Uuid;
-use crate::inline::MentionValue;
+use crate::inline::{MentionValue, ValueMark};
 use serde::{Deserialize, Serialize};
 
 /// How a link was written.
@@ -86,4 +86,6 @@ pub enum MarkValue {
     },
     /// What a mention points to.
     Mention(MentionValue),
+    /// A typed value inside the text.
+    Value(ValueMark),
 }

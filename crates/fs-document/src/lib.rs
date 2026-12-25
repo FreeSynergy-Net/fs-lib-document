@@ -40,7 +40,7 @@ pub use format::{Exporter, Importer};
 pub use history::{History, Retention, Step};
 pub use inline::{
     AltText, DrawnText, Inline, InlineProblem, InlineText, MarkId, MentionNames, MentionRow,
-    MentionValue, Named, NoSuchMention, NobodySees, Rank, Told, Word,
+    MentionValue, Named, NoSuchMention, NobodySees, Rank, Told, ValueMark, ValueType, Word,
 };
 pub use lift::{
     lift, put_back, Applied, BlockFingerprint, CanonicalJson, Fingerprint, Identity, Lens,

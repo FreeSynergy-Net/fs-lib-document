@@ -7,6 +7,7 @@ use super::contract::Inline;
 use super::mention::{MentionValue, Rank};
 use super::problem::InlineProblem;
 use super::text::InlineText;
+use super::value_mark::{ValueMark, ValueType};
 use crate::id::Uuid;
 use crate::mark::{LinkStyle, LinkValue, Mark, MarkValue, Registry};
 use crate::text::Text;
@@ -48,6 +49,10 @@ fn write_mark(m: &Mark) -> Option<WholeValue> {
                     .then(|| leaf("rank", "main"))
                     .flatten(),
             );
+        }
+        MarkValue::Value(v) => {
+            parts.push(leaf("type", v.value_type().word()));
+            parts.push(leaf("value", v.canonical()));
         }
         MarkValue::Link(l) => {
             parts.push(leaf("path", &l.path));
@@ -110,6 +115,11 @@ fn read_mention(r: &mut Reading<'_>) -> Result<MentionValue, InlineProblem> {
         .map_err(bad)
 }
 
+fn read_value(r: &mut Reading<'_>) -> Result<ValueMark, InlineProblem> {
+    let ty = ValueType::from_word(r.needed("type")?).ok_or(InlineProblem::Shape)?;
+    ValueMark::new(ty, r.needed("value")?).map_err(|_| InlineProblem::Shape)
+}
+
 fn read_link(r: &mut Reading<'_>) -> Result<LinkValue, InlineProblem> {
     let path = r.needed("path")?.to_owned();
     let title = r.optional("title")?.map(str::to_owned);
@@ -147,6 +157,7 @@ fn read_mark(piece: &Piece) -> Result<Mark, InlineProblem> {
     }
     let value = match kind {
         crate::mark::MarkKind::Mention => MarkValue::Mention(read_mention(&mut r)?),
+        crate::mark::MarkKind::Value => MarkValue::Value(read_value(&mut r)?),
         crate::mark::MarkKind::Link => MarkValue::Link(read_link(&mut r)?),
         _ => MarkValue::None,
     };

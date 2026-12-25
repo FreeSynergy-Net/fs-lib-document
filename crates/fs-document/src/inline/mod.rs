@@ -10,6 +10,7 @@ mod names;
 mod problem;
 mod rules;
 mod text;
+mod value_mark;
 mod whole;
 mod words;
 
@@ -19,6 +20,7 @@ pub use mention::{MentionRow, MentionValue, Rank};
 pub use names::{DrawnText, MentionNames, Named, NobodySees, Told, Word};
 pub use problem::{InlineProblem, NoSuchMention};
 pub use text::InlineText;
+pub use value_mark::{ValueMark, ValueType};
 
 pub(crate) use contract::rows;
 pub(crate) use names::draw;

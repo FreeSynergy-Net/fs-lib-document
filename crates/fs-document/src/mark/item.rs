@@ -10,7 +10,7 @@ use super::behavior::Expand;
 use super::kind::MarkKind;
 use super::value::{LinkValue, MarkValue};
 use crate::id::{new_id, Uuid};
-use crate::inline::{MentionValue, Rank};
+use crate::inline::{MentionValue, Rank, ValueMark};
 use serde::{Deserialize, Serialize};
 
 /// A stand-off mark: lives next to the text, never inside it.
@@ -66,10 +66,24 @@ impl Mark {
     pub fn mention(start: usize, end: usize, value: MentionValue) -> Self {
         Self::new(MarkKind::Mention, start, end, MarkValue::Mention(value))
     }
+    /// A typed value over its visible text.
+    #[must_use]
+    pub fn value(start: usize, end: usize, value: ValueMark) -> Self {
+        Self::new(MarkKind::Value, start, end, MarkValue::Value(value))
+    }
+    /// What a value mark holds.
+    #[must_use]
+    pub fn value_mark(&self) -> Option<&ValueMark> {
+        match &self.value {
+            MarkValue::Value(v) => Some(v),
+            _ => None,
+        }
+    }
     /// Do kind and value belong together? A mark that does not fit enters no [`crate::MarkSet`] and is not read.
     #[must_use]
     pub fn fits(&self) -> bool {
         (self.kind == MarkKind::Mention) == matches!(self.value, MarkValue::Mention(_))
+            && (self.kind == MarkKind::Value) == matches!(self.value, MarkValue::Value(_))
     }
     /// What a mention mark points to.
     #[must_use]

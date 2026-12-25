@@ -35,6 +35,8 @@ pub enum MarkKind {
     FootnoteRef,
     /// A record mentioned in the text; value = [`crate::MentionValue`], the marked range is the alternative text.
     Mention,
+    /// A typed value (date, number, duration) inside the text; value = [`crate::ValueMark`], the marked range is the author's visible text.
+    Value,
 }
 
 impl MarkKind {
@@ -60,7 +62,7 @@ impl MarkKind {
     /// A unit (chip): it is edited and removed only as a whole, never split, shrunk or typed into.
     #[must_use]
     pub fn is_unit(self) -> bool {
-        self == MarkKind::Mention
+        matches!(self, MarkKind::Mention | MarkKind::Value)
     }
     /// Is this kind part of plain Markdown (so a file export contains it)?
     #[must_use]

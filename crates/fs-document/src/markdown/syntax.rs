@@ -37,7 +37,7 @@ pub fn md_syntax(kind: MarkKind) -> MdSyntax {
         MarkKind::Html => MdSyntax::Raw,
         MarkKind::Passage | MarkKind::Variable | MarkKind::Explanation => MdSyntax::Layer,
         MarkKind::FootnoteRef => MdSyntax::FootnoteRef,
-        MarkKind::Mention => MdSyntax::Drawn,
+        MarkKind::Mention | MarkKind::Value => MdSyntax::Drawn,
     }
 }
 
