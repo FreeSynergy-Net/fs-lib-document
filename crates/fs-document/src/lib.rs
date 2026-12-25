@@ -22,6 +22,7 @@ pub mod format;
 pub mod history;
 pub mod id;
 pub mod inline;
+pub mod lift;
 pub mod links;
 pub mod mark;
 pub mod markdown;
@@ -40,6 +41,10 @@ pub use history::{History, Retention, Step};
 pub use inline::{
     AltText, DrawnText, Inline, InlineProblem, InlineText, MarkId, MentionNames, MentionRow,
     MentionValue, Named, NoSuchMention, NobodySees, Rank, Told, Word,
+};
+pub use lift::{
+    lift, put_back, Applied, BlockFingerprint, CanonicalJson, Fingerprint, Identity, Lens,
+    PutBackError, ReadOnly, Ticket, WorkingCopy,
 };
 pub use links::{
     backlinks, extract_links, extract_mentions, moved_path, rewrite_links, rewrite_links_with,
