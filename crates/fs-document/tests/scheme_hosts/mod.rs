@@ -6,8 +6,7 @@ mod mention_fixtures;
 
 use fs_kernel_types::{BasicValue, CheckedName, Line, RelativeTo, ValueKindName};
 use fs_lib_document::{
-    FsCall, Handler, Handlers, Inline as _, MentionNames, MentionValue, Named, ReadMention, Told,
-    Word,
+    FsCall, Handler, Handlers, Inline as _, MentionNames, MentionValue, Named, Told, Word,
 };
 use mention_fixtures::value;
 
@@ -40,10 +39,8 @@ impl Handler for Places {
         }
         Some(params)
     }
-    fn read(&self, call: &FsCall) -> Option<ReadMention> {
-        if call.major.is_some_and(|m| m > self.major()) {
-            return None; // a newer major than this handler knows: outdated, never a guess
-        }
+    fn read(&self, call: &FsCall) -> Option<MentionValue> {
+        // this host does NOT check the major: the library refuses a newer one and counts an older one
         let old_major = call.major.is_none_or(|m| m < self.major());
         let get = |n: &str| {
             call.params
@@ -56,10 +53,7 @@ impl Handler for Places {
         if let Some(r) = get("role") {
             v = v.with_role(Some(RelativeTo::from_text(&r))).ok()?;
         }
-        Some(ReadMention {
-            value: v,
-            old_major,
-        })
+        Some(v)
     }
 }
 

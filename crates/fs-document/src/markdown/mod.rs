@@ -19,7 +19,7 @@ pub use export::{
     ExportOptions, ExportReport, Inexact,
 };
 pub use fs_form::{FsCall, FS_SCHEME};
-pub use handler::{Handler, Handlers, ReadMention};
+pub use handler::{Handler, Handlers};
 pub(crate) use import::import_plain;
 pub use import::{convert_admonitions, import_markdown, HARD_BREAK};
 pub use schemes::{export_with_handlers, import_with_handlers, ImportReport};

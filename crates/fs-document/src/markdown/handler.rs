@@ -8,15 +8,6 @@
 use super::fs_form::FsCall;
 use crate::inline::MentionValue;
 
-/// What a handler made of a call it read.
-#[derive(Clone, Debug, PartialEq, Eq)]
-pub struct ReadMention {
-    /// The mention, in the CURRENT form of the word, in memory only.
-    pub value: MentionValue,
-    /// The call was written for an older major version (read tolerantly; stored text is rewritten only when a person writes the block).
-    pub old_major: bool,
-}
-
 /// The handler of one command key.
 pub trait Handler {
     /// The dotted command key, e.g. `place.get`.
@@ -31,8 +22,10 @@ pub trait Handler {
     fn handles(&self, value: &MentionValue) -> bool;
     /// The named parameters of `value` (the host decides how an address becomes a parameter).
     fn write(&self, value: &MentionValue) -> Option<Vec<(String, String)>>;
-    /// The mention a call stands for, `None` when its parameters do not read or its major is newer than this handler knows.
-    fn read(&self, call: &FsCall) -> Option<ReadMention>;
+    /// The mention a call stands for, in the CURRENT form of the word, `None` when its parameters do not read. The library has already
+    /// refused a call of a newer major than [`Handler::major`] and counts a call of an older major, so a handler only has to read the
+    /// parameters of the older forms it still knows.
+    fn read(&self, call: &FsCall) -> Option<MentionValue>;
 }
 
 /// The registered handlers; empty = nothing is written or read as a reference.

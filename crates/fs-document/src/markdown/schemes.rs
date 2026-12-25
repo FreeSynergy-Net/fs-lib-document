@@ -106,18 +106,22 @@ fn marks_to_mentions(b: &mut Block, handlers: &Handlers, report: &mut ImportRepo
             let l = m.link().filter(|l| l.style == LinkStyle::Inline)?;
             let call = FsCall::read(&l.path)?;
             let h = handlers.by_key(&call.key)?;
+            // a newer major than the handler knows is outdated, never a guess: it stays a plain link
+            if call.major.is_some_and(|major| major > h.major()) {
+                report.unreadable += 1;
+                return None;
+            }
             let Some(read) = h.read(&call) else {
                 report.unreadable += 1;
                 return None;
             };
-            if read.old_major {
+            // a call without a major, or of an older one, is read in memory and counted
+            if call.major.is_none_or(|major| major < h.major()) {
                 report.old_major += 1;
             }
             // an image of a word that is not declared embeddable and read-only is shown as a chip, never in place
             let embed = m.kind == MarkKind::Image && h.embeddable() && h.read_only();
-            let value = read
-                .value
-                .with_display(if embed { Display::Embed } else { Display::Chip });
+            let value = read.with_display(if embed { Display::Embed } else { Display::Chip });
             Some(Mark {
                 kind: MarkKind::Mention,
                 value: MarkValue::Mention(value),

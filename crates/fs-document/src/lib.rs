@@ -59,7 +59,7 @@ pub use markdown::{
     export_markdown, export_markdown_report, export_with, export_with_handlers, import_markdown,
     import_with_handlers, EmbedGuard, EmbedRefusal, ExportOptions, ExportReport, FsCall, Handler,
     Handlers, ImportReport, Inexact, MarkWriter, MarkdownExporter, MarkdownImporter, MdSyntax,
-    ReadMention, FS_SCHEME,
+    FS_SCHEME,
 };
 pub use ops::{ApplyError, Command, Op};
 pub use template::{instantiate, instantiate_str, DateTime, TemplateError, Values};
