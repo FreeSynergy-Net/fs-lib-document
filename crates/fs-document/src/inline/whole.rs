@@ -41,7 +41,8 @@ fn write_mark(m: &Mark) -> Option<WholeValue> {
         MarkValue::Mention(v) => {
             parts.push(leaf("address", &v.address().to_string()));
             parts.push(leaf("type", v.kind().as_str()));
-            parts.push(v.relative_to().and_then(|r| leaf("relativeTo", r.as_str())));
+            parts.push(v.role().and_then(|r| leaf("role", r.as_str())));
+            parts.push(v.pinned().and_then(|n| leaf("pinned", &n.to_string())));
             parts.push(
                 (v.rank() == Rank::Main)
                     .then(|| leaf("rank", "main"))
@@ -93,10 +94,19 @@ fn read_mention(r: &mut Reading<'_>) -> Result<MentionValue, InlineProblem> {
         Some("main") => Rank::Main,
         Some(_) => return Err(InlineProblem::Shape),
     };
-    let relative_to = r.optional("relativeTo")?.map(RelativeTo::from_text);
+    // a stored value of the old name `relativeTo` is read as the role (one data read; the old name is not written any more)
+    let role = match (r.optional("role")?, r.optional("relativeTo")?) {
+        (Some(_), Some(_)) => return Err(InlineProblem::Shape),
+        (Some(word), None) | (None, Some(word)) => Some(RelativeTo::from_text(word)),
+        (None, None) => None,
+    };
+    let pinned = match r.optional("pinned")? {
+        None => None,
+        Some(n) => Some(n.parse::<u64>().map_err(|_| InlineProblem::Shape)?),
+    };
     MentionValue::new(address, kind)
-        .and_then(|v| v.with_relative_to(relative_to))
-        .map(|v| v.with_rank(rank))
+        .and_then(|v| v.with_role(role))
+        .map(|v| v.with_rank(rank).with_pinned(pinned))
         .map_err(bad)
 }
 

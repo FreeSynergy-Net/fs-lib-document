@@ -24,7 +24,8 @@ pub enum Rank {
 pub struct MentionValue {
     address: RecordAddress,
     kind: ValueKindName,
-    relative_to: Option<RelativeTo>,
+    role: Option<RelativeTo>,
+    pinned: Option<u64>,
     rank: Rank,
 }
 
@@ -33,7 +34,11 @@ pub struct MentionValue {
 struct MentionRaw {
     address: RecordAddress,
     kind: String,
-    relative_to: Option<String>,
+    /// The role word; a stored value of the old name `relative_to` is read as the role (one data read, no API under the old name).
+    #[serde(alias = "relative_to")]
+    role: Option<String>,
+    #[serde(default)]
+    pinned: Option<u64>,
     main: bool,
 }
 
@@ -43,8 +48,8 @@ impl TryFrom<MentionRaw> for MentionValue {
     fn try_from(raw: MentionRaw) -> Result<Self, TypeProblem> {
         let rank = if raw.main { Rank::Main } else { Rank::Plain };
         Self::new(raw.address, ValueKindName::parse(&raw.kind)?)?
-            .with_relative_to(raw.relative_to.as_deref().map(RelativeTo::from_text))
-            .map(|v| v.with_rank(rank))
+            .with_role(raw.role.as_deref().map(RelativeTo::from_text))
+            .map(|v| v.with_rank(rank).with_pinned(raw.pinned))
     }
 }
 
@@ -53,7 +58,8 @@ impl From<MentionValue> for MentionRaw {
         Self {
             address: value.address,
             kind: value.kind.as_str().to_owned(),
-            relative_to: value.relative_to.map(|r| r.as_str().to_owned()),
+            role: value.role.map(|r| r.as_str().to_owned()),
+            pinned: value.pinned,
             main: value.rank == Rank::Main,
         }
     }
@@ -71,20 +77,28 @@ impl MentionValue {
         Ok(Self {
             address,
             kind,
-            relative_to: None,
+            role: None,
+            pinned: None,
             rank: Rank::Plain,
         })
     }
 
-    /// With "starts here" or "ends here" (RFC 8984 `relativeTo`; `None` removes it).
+    /// With the role of the target in the sentence or the event: a word of the role list of the containing kind (`start` and `end`
+    /// for an event, the RFC 8984 words; `None` removes it).
     ///
     /// # Errors
     /// `Empty`, `Character`, `TooLong` for the word of an `Other`.
-    pub fn with_relative_to(self, relative_to: Option<RelativeTo>) -> Result<Self, TypeProblem> {
+    pub fn with_role(self, role: Option<RelativeTo>) -> Result<Self, TypeProblem> {
         Ok(Self {
-            relative_to: relative_to.map(RelativeTo::checked).transpose()?,
+            role: role.map(RelativeTo::checked).transpose()?,
             ..self
         })
+    }
+
+    /// With a pinned revision of the target (`None`: follow the latest). The reader of a pin still needs sight on the target today.
+    #[must_use]
+    pub fn with_pinned(self, pinned: Option<u64>) -> Self {
+        Self { pinned, ..self }
     }
 
     /// With this rank.
@@ -105,10 +119,16 @@ impl MentionValue {
         &self.kind
     }
 
-    /// Relative to the start or the end, if said.
+    /// The role of the target (`start`, `end`, ...), if said.
     #[must_use]
-    pub fn relative_to(&self) -> Option<&RelativeTo> {
-        self.relative_to.as_ref()
+    pub fn role(&self) -> Option<&RelativeTo> {
+        self.role.as_ref()
+    }
+
+    /// The pinned revision of the target, if the author pinned one.
+    #[must_use]
+    pub fn pinned(&self) -> Option<u64> {
+        self.pinned
     }
 
     /// Main or not.
